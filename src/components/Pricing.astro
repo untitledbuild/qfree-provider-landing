@@ -1,0 +1,86 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import { plans, everyPlan } from '../data/plans';
+import { site } from '../config';
+---
+
+<section id="pricing" aria-labelledby="pricing-title" class="bg-surface py-20 lg:py-[112px]">
+  <div class="container-page">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:items-center lg:gap-[58px]">
+      <SectionHeading
+        id="pricing-title"
+        title="Start free. No cut from your fee."
+        titleClass="max-w-[520px]"
+        lead="qFree never takes a commission on your consultation fee. Begin on Basic at no cost, and move up when your clinic needs more doctor seats, the hybrid queue or its own website."
+        leadClass="max-w-[573px]"
+      />
+      <aside aria-label="Pilot offer" class="rounded-[28px] bg-mint p-7 lg:p-8">
+        <p class="inline-flex h-[34px] items-center rounded-pill bg-white px-[14px] text-[14px] font-semibold leading-[22.4px] text-green">
+          Pilot offer
+        </p>
+        <p class="mt-4 text-[22px] leading-[1.3] font-semibold tracking-title text-ink">
+          The first {site.pilotSeats} clinics get Premium free for a year.
+        </p>
+        <p class="mt-2 text-[16px] leading-[25.6px] text-muted">
+          Plus a static website for your clinic, built by us.{' '}<a href="#contact" class="font-semibold text-green underline-offset-2 hover:underline" data-plan="Pilot (Premium, free for a year)">Claim a seat</a>.
+        </p>
+      </aside>
+    </div>
+
+    <ul class="mt-12 grid gap-[22px] md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      {plans.map((plan) => (
+        <li
+          class:list={[
+            'flex flex-col rounded-card-lg p-8 lg:p-9',
+            plan.featured ? 'bg-ink text-white max-lg:order-first' : 'bg-white text-ink',
+            plan.comingSoon && 'border border-line',
+          ]}
+        >
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-[20px] font-semibold leading-[25px] tracking-title">{plan.name}</h3>
+            <span
+              class:list={[
+                'inline-flex h-[30px] items-center rounded-pill px-3 text-[13px] font-semibold',
+                plan.comingSoon ? 'bg-sand text-ink' : 'bg-mint text-green',
+              ]}
+            >
+              {plan.chip}
+            </span>
+          </div>
+          <p class="mt-5 flex items-baseline gap-1">
+            <span class="text-[56px] leading-none font-semibold tracking-[-2.2px]">{plan.price}</span>
+            <span class:list={['text-[16px] leading-[25.6px]', plan.featured ? 'text-white/75' : 'text-muted']}>{plan.period}</span>
+          </p>
+          <p class:list={['mt-3 text-[16px] leading-[25.6px]', plan.featured ? 'text-white/80' : 'text-muted']}>{plan.tagline}</p>
+          <ul class:list={['mt-6 flex flex-1 flex-col gap-3 border-t pt-6', plan.featured ? 'border-white/15' : 'border-line']}>
+            {plan.features.map((feature) => (
+              <li class="flex gap-3 text-[16px] leading-[25.6px]">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" class="mt-[3px] shrink-0">
+                  <circle cx="10" cy="10" r="10" fill="#ddf1e5" />
+                  <path d="M6 10.2l2.6 2.6L14 7.6" stroke="#1b6b43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class={plan.featured ? 'text-white/90' : 'text-muted'}>{feature}</span>
+              </li>
+            ))}
+          </ul>
+          <Button href="#contact" variant={plan.featured ? 'light' : 'outline'} class="mt-8 w-full" data-plan={plan.name}>
+            {plan.cta}
+          </Button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-[22px] rounded-card bg-white px-7 py-6 lg:px-[43px] lg:py-7">
+      <h3 class="text-[14px] font-semibold tracking-[0.08em] text-muted uppercase">On every plan</h3>
+      <dl class="mt-3 grid sm:grid-cols-3 sm:gap-x-8">
+        {everyPlan.map((row) => (
+          <div class="flex flex-col border-t border-line py-3 sm:pt-4 sm:pb-1">
+            <dt class="text-[15px] leading-[24px] text-muted">{row.label}</dt>
+            <dd class="text-[16px] font-bold leading-[25.6px] text-ink">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# local notes and scratch (not part of the site)
+.local/
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/
+.idea/

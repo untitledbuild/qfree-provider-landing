@@ -1,0 +1,32 @@
+---
+/** Section h2 (52/55.1, −1.6px) with optional lead paragraph (18/28.8). */
+interface Props {
+  id: string;
+  title: string;
+  lead?: string;
+  titleClass?: string;
+  leadClass?: string;
+  class?: string;
+}
+
+const { id, title, lead, titleClass = '', leadClass = '', class: className = '' } = Astro.props;
+const hasSlotLead = Astro.slots.has('lead');
+const hasLead = Boolean(lead) || hasSlotLead;
+---
+
+<div class:list={['flex flex-col', className]}>
+  <h2
+    id={id}
+    class:list={[
+      'text-[36px] leading-[1.06] font-semibold tracking-[-1.2px] text-ink sm:text-[44px] lg:text-[52px] lg:leading-[55.1px] lg:tracking-h2',
+      titleClass,
+    ]}
+  >
+    {title}
+  </h2>
+  {hasLead && (
+    <p class:list={['mt-[22px] text-[17px] leading-[1.6] text-muted lg:text-[18px] lg:leading-[28.8px]', leadClass]}>
+      {hasSlotLead ? <slot name="lead" /> : lead}
+    </p>
+  )}
+</div>

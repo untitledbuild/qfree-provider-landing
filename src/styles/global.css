@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Design tokens lifted from the Figma "Clinic landing · 1440" frame. */
+@theme {
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0f2133;
+  --color-muted: #4a5764;
+  --color-placeholder: #757575;
+  --color-line: #e3ebf3;
+  --color-line-soft: #dde6ef;
+  --color-surface: #f4f8fc;
+  --color-surface-2: #eef3f8;
+  --color-surface-3: #edf2f7;
+  --color-field: #fafcfe;
+  --color-mint: #ddf1e5;
+  --color-sky: #dcebf8;
+  --color-sand: #fbf0da;
+  --color-lilac: #ece7f7;
+  --color-green: #1b6b43;
+  --color-green-dot: #2f8a55;
+  --color-blue: #1d5a99;
+  --color-brand: #810cf5;
+
+  --tracking-display: -1.9px;
+  --tracking-h2: -1.6px;
+  --tracking-title: -0.2px;
+  --tracking-brand: -0.4px;
+
+  --radius-pill: 9999px;
+  --radius-card: 32px;
+  --radius-card-lg: 36px;
+  --radius-hero: 40px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  /* Anchored sections land below the sticky header. */
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+
+@utility sr-only-focusable {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white;
+}

@@ -1,0 +1,92 @@
+---
+import Logo from '../assets/icons/logo-mark.svg';
+import Button from './Button.astro';
+import { site } from '../config';
+
+const links = [
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#what-you-get', label: 'What you get' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#questions', label: 'Questions' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-white/92 backdrop-blur-md">
+  <nav aria-label="Primary" class="mx-auto flex h-[69px] w-full max-w-[1056px] items-center gap-4 px-5 sm:px-8 min-[1130px]:px-0">
+    <a href="#top" class="flex shrink-0 items-center gap-[9px] rounded-full" aria-label="qFree for clinics. Back to top">
+      <Logo aria-hidden="true" />
+      <span class="text-[21px] font-bold leading-[33.6px] tracking-brand text-ink">{site.name}</span>
+      <span class="ml-[7px] hidden text-[15px] font-medium leading-6 text-muted sm:inline">{site.audience}</span>
+    </a>
+
+    <ul class="mx-auto hidden items-center gap-[31px] lg:flex">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="inline-flex min-h-11 items-center text-[15px] font-medium leading-6 text-muted transition-colors hover:text-ink">
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="ml-auto flex items-center gap-[11px] lg:ml-0">
+      <div class="hidden sm:block">
+        <Button href={site.signInUrl} variant="outline" size="sm">Sign in</Button>
+      </div>
+      <Button href="#contact" size="sm">Get started</Button>
+      <button
+        type="button"
+        class="group inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-surface lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-nav-toggle
+      >
+        <span class="sr-only" data-nav-label>Open menu</span>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" class="group-aria-expanded:hidden">
+          <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" class="hidden group-aria-expanded:block">
+          <path d="M5 5l12 12M17 5L5 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="border-t border-line bg-white lg:hidden" hidden>
+    <ul class="mx-auto flex w-full max-w-[1056px] flex-col px-5 py-2 sm:px-8">
+      {links.map((l) => (
+        <li>
+          <a href={l.href} class="flex min-h-12 items-center text-[16px] font-medium text-ink">
+            {l.label}
+          </a>
+        </li>
+      ))}
+      <li class="sm:hidden">
+        <a href={site.signInUrl} class="flex min-h-12 items-center text-[16px] font-medium text-ink">Sign in</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    const label = toggle.querySelector<HTMLElement>('[data-nav-label]');
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+    };
+    toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

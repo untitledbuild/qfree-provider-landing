@@ -1,0 +1,46 @@
+---
+/**
+ * Pill button. Renders an <a> when `href` is given, otherwise a <button>.
+ * Sizes follow the Figma pills: 44px (nav), 50px (section CTAs), 52px (hero form).
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center whitespace-nowrap rounded-pill text-[16px] font-semibold leading-[25.6px] transition-colors duration-150';
+const sizes = {
+  sm: 'h-11 px-6',
+  md: 'h-[50px] px-6',
+  lg: 'h-[52px] px-[26px]',
+};
+const variants = {
+  primary: 'bg-ink text-white hover:bg-[#1b3450] active:bg-[#0a1724]',
+  outline: 'border border-line bg-white text-ink hover:border-[#c9d6e3] hover:bg-surface',
+  light: 'bg-white text-ink hover:bg-surface-2',
+};
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={[base, sizes[size], variants[variant], className]}
+  {...rest}
+>
+  <slot />
+</Tag>

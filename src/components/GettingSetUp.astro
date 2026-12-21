@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import waitingRoom from '../assets/img/waiting-room.jpg';
+import SectionHeading from './SectionHeading.astro';
+import { setupStages } from '../data/steps';
+---
+
+<section aria-labelledby="setup-title" class="bg-surface py-20 lg:py-[112px]">
+  <div class="container-page grid gap-10 lg:grid-cols-[571px_minmax(0,1fr)] lg:gap-[58px]">
+    <div class="aspect-square w-full overflow-hidden rounded-card bg-surface-2">
+      <Image
+        src={waitingRoom}
+        alt="Patients sitting in a bright, calm clinic waiting room"
+        widths={[480, 760, 1142]}
+        sizes="(min-width: 1024px) 571px, 100vw"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <div class="lg:pt-10">
+      <SectionHeading
+        id="setup-title"
+        title="Getting set up"
+        lead="Our team in Nagaon and Hojai does the setup with you. Nobody at your clinic has to learn software alone."
+        leadClass="max-w-[566px]"
+      />
+      <ol class="mt-[25px]">
+        {setupStages.map((stage) => (
+          <li class="grid gap-1 border-t border-line-soft py-5 sm:grid-cols-[138px_minmax(0,1fr)] sm:gap-0">
+            <p class="text-[14px] font-semibold leading-[22.4px] text-blue sm:pt-1">{stage.label}</p>
+            <div>
+              <h3 class="text-[18px] font-semibold leading-[22.5px] tracking-title text-ink">{stage.title}</h3>
+              <p class="mt-[7px] text-[15.5px] leading-[24.8px] text-muted">{stage.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
