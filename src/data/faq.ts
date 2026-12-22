@@ -30,6 +30,11 @@ export const faq: FaqItem[] = [
       'No. Patients can book on the app, the website or WhatsApp, and your desk adds phone and walk‑in patients to the same queue. Reminders go out as SMS.',
   },
   {
+    question: 'Can patients pay online?',
+    answer:
+      'Yes. Patients can pay the consultation fee when they book, and your desk sees who has paid before they arrive. Paying at the counter still works.',
+  },
+  {
     question: 'Who can see my patients’ details?',
     answer: 'Only your clinic. We never show your patients to another clinic, and we never sell their details.',
   },

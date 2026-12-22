@@ -1,22 +1,13 @@
 ---
-import { Image } from 'astro:assets';
-import teamSetup from '../assets/img/team-setup.jpg';
 import SectionHeading from './SectionHeading.astro';
+import Visit from './illustrations/Visit.astro';
 import { setupStages } from '../data/steps';
 ---
 
 <section aria-labelledby="setup-title" class="container-page pb-24 lg:pb-40">
-  <div class="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
-    <div class="aspect-[4/3] overflow-hidden rounded-tile bg-surface-2 lg:aspect-[5/4]" data-reveal>
-      <Image
-        src={teamSetup}
-        alt="Two people at a clinic reception desk, one showing the other the front-desk app on a tablet"
-        widths={[480, 760, 1140, 1400]}
-        sizes="(min-width: 1024px) 700px, 100vw"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover object-[52%_50%] origin-bottom saturate-[.9] scale-[1.7]"
-      />
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
+    <div class="overflow-hidden rounded-tile bg-surface" data-reveal>
+      <Visit />
     </div>
     <div data-reveal style="--reveal-delay:120ms">
       <SectionHeading

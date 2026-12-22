@@ -1,0 +1,67 @@
+/*
+ * Illustration system. Line art in ink on white or surface, the brand violet
+ * as the only accent, and simple silhouette figures. Strokes are non-scaling
+ * so a scene keeps the same 1.5px hairline as the UI around it at any size.
+ */
+.illo {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+  overflow: visible;
+}
+.illo .ln,
+.illo .sh,
+.illo .sf,
+.illo .so {
+  stroke: var(--color-ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.illo .ln { fill: none; }           /* line only */
+.illo .sh { fill: #fff; }           /* outlined shape, white */
+.illo .sf { fill: var(--color-surface-2); } /* outlined shape, grey */
+.illo .so { fill: var(--color-brand-soft); } /* outlined shape, soft violet */
+.illo .hl {
+  fill: none;
+  stroke: #c7c7cc;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.illo .ink { fill: var(--color-ink); }
+.illo .brand { fill: var(--color-brand); }
+.illo .soft { fill: var(--color-brand-soft); }
+.illo .surface { fill: var(--color-surface); }
+.illo .white { fill: #fff; }
+.illo text {
+  fill: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.illo .t-sub { fill: var(--color-muted); font-weight: 500; }
+.illo .t-brand { fill: var(--color-brand); }
+.illo .t-white { fill: #fff; }
+.illo .t-dim { fill: #a1a1a6; }
+.illo .dash { stroke-dasharray: 5 7; }
+.illo-person circle,
+.illo-person path { fill: var(--color-ink); }
+.illo-person.is-brand circle,
+.illo-person.is-brand path { fill: var(--color-brand); }
+.illo-person.is-muted circle,
+.illo-person.is-muted path { fill: #c7c7cc; }
+@media (prefers-reduced-motion: no-preference) {
+  .illo .dash { animation: illo-dash 1.4s linear infinite; }
+  .illo .pulse {
+    animation: illo-pulse 2.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+@keyframes illo-dash { to { stroke-dashoffset: -12; } }
+@keyframes illo-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}

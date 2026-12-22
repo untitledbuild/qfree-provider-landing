@@ -45,53 +45,28 @@ export const patient = {
   time: '9:52',
 };
 
-export const rules = {
-  days: [
-    { d: 'M', on: true },
-    { d: 'T', on: true },
-    { d: 'W', on: true },
-    { d: 'T', on: true },
-    { d: 'F', on: true },
-    { d: 'S', on: true },
-    { d: 'S', on: false },
+/**
+ * The clinic's day for the hero board: every doctor's sessions side by side.
+ * Slot codes: s seen, n now serving, b booked online, p paid online,
+ * w walk‑in, B buffer, x no‑show, e free. `null` = the doctor is not in.
+ */
+export interface DoctorDay {
+  name: string;
+  room: string;
+  cells: (string | null)[];
+}
+
+export const clinicDay = {
+  title: 'Barua Clinic · Tuesday',
+  ahead: 'Tomorrow · 58 booked',
+  sessions: [
+    { name: 'Morning', time: '9 – 12' },
+    { name: 'Afternoon', time: '2 – 4' },
+    { name: 'Evening', time: '6 – 9' },
   ],
-  perSession: 32,
-  online: 24,
-  walkIn: 8,
-};
-
-export const analytics = {
-  today: 86,
-  walkIns: 23,
-  noShows: 4,
-  byHour: [
-    { h: '9', v: 52 },
-    { h: '10', v: 84 },
-    { h: '11', v: 100, peak: true },
-    { h: '12', v: 70 },
-    { h: '5', v: 38 },
-    { h: '6', v: 64 },
-    { h: '7', v: 46 },
-  ],
-  byDoctor: [
-    { name: 'Dr. R. Barua', count: 41, v: 100 },
-    { name: 'Dr. P. Hazarika', count: 28, v: 68 },
-    { name: 'Dr. M. Sarma', count: 17, v: 41 },
-  ],
-};
-
-export const reminders = [
-  { when: 'Yesterday 18:00', text: 'Tomorrow at Dr. R. Barua’s Morning OPD. Your serial is 18.' },
-  { when: 'Today 9:40', text: 'Now serving 12. Leave by 10:20.' },
-  { when: 'Today 10:05', text: 'Dr. R. Barua is running 20 min late. Your turn is now about 10:40.' },
-];
-
-export const schedule = {
-  closed: { name: 'Tuesday evening OPD', hours: '5:00 – 8:00', notified: 24 },
-  open: { name: 'Wednesday morning OPD', hours: '9:00 – 12:00' },
-};
-
-export const bookingPage = {
-  nextSerial: 23,
-  eta: '10:40',
+  doctors: [
+    { name: 'Dr. R. Barua', room: 'Room 1', cells: ['ssssxsnpbB', 'ppbpBbpebe', 'pbeBpeebee'] },
+    { name: 'Dr. P. Hazarika', room: 'Room 2', cells: ['ssswssxsnp', null, 'ppbbpBbpeb'] },
+    { name: 'Dr. M. Sarma', room: 'Room 3', cells: [null, 'pbpbbBbeee', 'pbbeBeeeee'] },
+  ] as DoctorDay[],
 };

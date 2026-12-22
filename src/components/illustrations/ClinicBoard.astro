@@ -1,0 +1,146 @@
+---
+/**
+ * Hero board: the whole clinic's day. Doctors down the side, sessions across,
+ * each cell a batch of serials with buffers; two rooms run at once this
+ * morning. Below: the front desk, the rooms and a now-serving display.
+ * 680×600; on phones the wrapper crops to the top-left.
+ */
+import Person from './Person.astro';
+import { clinicDay } from '../../data/screens';
+
+interface Props {
+  label?: string;
+}
+const {
+  label = `Illustration of a clinic's day on qFree: a grid of three doctors against morning, afternoon and evening sessions. Each session is a batch of serials marked seen, now serving, booked online, paid online, walk‑in, buffer, no‑show or free. Dr. Barua in Room 1 and Dr. Hazarika in Room 2 are both consulting now; Dr. Sarma starts in the afternoon. Below, the front desk sends a patient to Room 1 and a wall display shows both rooms' now-serving numbers.`,
+} = Astro.props;
+
+const legend = [
+  { code: 's', label: 'Seen' },
+  { code: 'n', label: 'Now' },
+  { code: 'b', label: 'Booked' },
+  { code: 'p', label: 'Paid' },
+  { code: 'w', label: 'Walk‑in' },
+  { code: 'B', label: 'Buffer' },
+  { code: 'x', label: 'No‑show' },
+  { code: 'e', label: 'Free' },
+];
+const slot = 16;
+const gap = 5;
+const cols = [200, 360, 520];
+const rowH = 88;
+const gridTop = 96;
+const cellStatus = (slots: string | null) => {
+  if (!slots) return 'Off';
+  const now = slots.indexOf('n');
+  if (now >= 0) return `In progress · Now ${now + 1}`;
+  const booked = [...slots].filter((c) => 'bpw'.includes(c)).length;
+  return `${booked} of ${slots.length} booked`;
+};
+let lx = 0;
+const legendItems = legend.map((l) => {
+  const item = { ...l, x: lx };
+  lx += 30 + l.label.length * 7.4;
+  return item;
+});
+---
+
+<svg class="illo" viewBox="0 0 680 600" preserveAspectRatio="xMinYMin slice" role="img" aria-label={label}>
+  <defs>
+    <g id="cb-s"><rect width={slot} height={slot} rx="5" class="ink"></rect></g>
+    <g id="cb-n">
+      <rect x="-3.5" y="-3.5" width={slot + 7} height={slot + 7} rx="7" fill="none" stroke="var(--color-brand)" stroke-width="1.5" opacity="0.5" class="pulse"></rect>
+      <rect width={slot} height={slot} rx="5" class="brand"></rect>
+    </g>
+    <g id="cb-b"><rect width={slot} height={slot} rx="5" fill="#fff" stroke="var(--color-brand)" stroke-width="1.5"></rect></g>
+    <g id="cb-p">
+      <rect width={slot} height={slot} rx="5" fill="var(--color-brand-soft)" stroke="var(--color-brand)" stroke-width="1.5"></rect>
+      <text x={slot / 2} y={slot / 2 + 3.5} font-size="9.5" text-anchor="middle" fill="var(--color-brand-deep)">₹</text>
+    </g>
+    <g id="cb-w"><rect width={slot} height={slot} rx="5" fill="#c7c7cc"></rect></g>
+    <g id="cb-B"><rect width={slot} height={slot} rx="5" fill="none" stroke="#a1a1a6" stroke-width="1.5" stroke-dasharray="3 2.5"></rect></g>
+    <g id="cb-x">
+      <rect width={slot} height={slot} rx="5" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"></rect>
+      <path d={`M5 5 L${slot - 5} ${slot - 5} M${slot - 5} 5 L5 ${slot - 5}`} stroke="#a1a1a6" stroke-width="1.5" stroke-linecap="round"></path>
+    </g>
+    <g id="cb-e"><rect width={slot} height={slot} rx="5" fill="#fff" stroke="#c7c7cc" stroke-width="1.5"></rect></g>
+  </defs>
+
+  {/* title row */}
+  <rect x="0" y="14" width="22" height="22" rx="6" class="brand"></rect>
+  <path d="M11 19 V31 M5 25 H17" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+  <text x="32" y="31" font-size="16">{clinicDay.title}</text>
+  <rect x="510" y="10" width="170" height="30" rx="15" class="soft"></rect>
+  <text x="595" y="30" font-size="13" text-anchor="middle" class="t-brand">{clinicDay.ahead}</text>
+
+  {/* schedule grid */}
+  <rect x="0" y="56" width="680" height={gridTop - 56 + rowH * clinicDay.doctors.length + 12} rx="16" class="sh"></rect>
+  {clinicDay.sessions.map((s, i) => (
+    <text x={cols[i] + 12} y="84" font-size="14">
+      {s.name} <tspan class="t-sub" font-size="12">{s.time}</tspan>
+    </text>
+  ))}
+  <path d={`M0 ${gridTop} H680`} class="hl"></path>
+  {clinicDay.doctors.map((d, r) => {
+    const y = gridTop + r * rowH;
+    return (
+      <g>
+        {r > 0 && <path d={`M0 ${y} H680`} class="hl"></path>}
+        <text x="20" y={y + 40} font-size="14">{d.name}</text>
+        <text x="20" y={y + 58} font-size="12" class="t-sub">{d.room}</text>
+        {d.cells.map((cell, c) => (
+          <g>
+            {cell ? (
+              <>
+                {[...cell].map((code, i) => (
+                  <use href={`#cb-${code}`} x={cols[c] + 12 + (i % 5) * (slot + gap)} y={y + 18 + Math.floor(i / 5) * (slot + gap)}></use>
+                ))}
+                <text x={cols[c] + 12} y={y + 73} font-size="12" class={cell.includes('n') ? 't-brand' : 't-sub'}>{cellStatus(cell)}</text>
+              </>
+            ) : (
+              <text x={cols[c] + 12} y={y + 48} font-size="12" class="t-sub">Off</text>
+            )}
+          </g>
+        ))}
+      </g>
+    );
+  })}
+
+  {/* legend */}
+  {legendItems.map((l) => (
+    <g transform={`translate(${l.x} 394)`}>
+      <g transform="scale(0.8)"><use href={`#cb-${l.code}`}></use></g>
+      <text x="19" y="11" font-size="12" class="t-sub">{l.label}</text>
+    </g>
+  ))}
+
+  {/* floor */}
+  <path d="M0 570 H680" class="ln"></path>
+
+  {/* front desk sends the next patient in */}
+  <text x="96" y="478" font-size="12" text-anchor="middle" class="t-sub">Front desk</text>
+  <Person x={150} y={570} h={90} />
+  <rect x="20" y="532" width="150" height="38" rx="4" class="sf"></rect>
+  <rect x="14" y="526" width="162" height="10" rx="4" class="sh"></rect>
+  <rect x="40" y="494" width="50" height="32" rx="5" class="sh"></rect>
+  <path d="M48 504 H82 M48 511 H82 M48 518 H70" class="hl"></path>
+  <Person x={222} y={570} h={84} pose="walk" tone="brand" />
+
+  {/* rooms */}
+  <text x="283" y="474" font-size="12" text-anchor="middle" class="t-sub">Room 1</text>
+  <rect x="258" y="484" width="50" height="86" class="sf"></rect>
+  <Person x={283} y={570} h={82} />
+  <text x="373" y="474" font-size="12" text-anchor="middle" class="t-sub">Room 2</text>
+  <rect x="348" y="484" width="50" height="86" class="sf"></rect>
+  <Person x={373} y={570} h={82} />
+  <text x="463" y="474" font-size="12" text-anchor="middle" class="t-sub">Room 3 · from 2:00</text>
+  <rect x="438" y="484" width="50" height="86" class="sh"></rect>
+  <circle cx="480" cy="528" r="2.5" class="ink"></circle>
+
+  {/* wall display: two rooms at once */}
+  <rect x="530" y="486" width="150" height="62" rx="10" class="ink"></rect>
+  <text x="546" y="511" font-size="12" class="t-white">Room 1 · Now <tspan font-size="14">7</tspan></text>
+  <text x="546" y="535" font-size="12" class="t-white">Room 2 · Now <tspan font-size="14">9</tspan></text>
+  <circle cx="662" cy="507" r="4" class="brand pulse"></circle>
+  <circle cx="662" cy="531" r="4" class="brand pulse"></circle>
+</svg>

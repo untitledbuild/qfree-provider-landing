@@ -1,19 +1,16 @@
-/** Platform tiles. `screen` picks the mock screen rendered in Platform.astro. */
-export type Screen = 'analytics' | 'reminders' | 'schedule' | 'bookingPage' | 'deskQueue' | 'local';
-
+/** What comes with the system; listed under the two product screens. */
 export interface Feature {
-  screen: Screen;
   title: string;
   body: string;
 }
 
 export const features: Feature[] = [
-  { screen: 'analytics', title: 'Clinic analytics', body: 'Patients per doctor, busiest hours, no‑shows.' },
-  { screen: 'reminders', title: 'Reminders and live updates', body: 'By SMS, so nobody rings your desk.' },
-  { screen: 'schedule', title: 'Schedule changes in one tap', body: 'Every booked patient is told.' },
-  { screen: 'bookingPage', title: 'Your clinic’s booking page', body: 'Your own address for patients to book.' },
-  { screen: 'deskQueue', title: 'Front‑desk app', body: 'Runs on any phone or tablet at the desk.' },
-  { screen: 'local', title: 'Set up and supported locally', body: 'Our team in Nagaon and Hojai.' },
+  { title: 'Clinic analytics', body: 'Patients per doctor, busiest hours, no‑shows.' },
+  { title: 'Reminders and live updates', body: 'By SMS, so nobody rings your desk.' },
+  { title: 'Schedule changes in one tap', body: 'Every booked patient is told.' },
+  { title: 'Online payments', body: 'Patients pay when they book. Your desk sees it.' },
+  { title: 'Your clinic’s booking page', body: 'Your own address for patients to book.' },
+  { title: 'Set up and supported locally', body: 'Our team in Nagaon and Hojai.' },
 ];
 
 export interface Principle {

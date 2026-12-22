@@ -1,0 +1,113 @@
+---
+/**
+ * The set-up visit: a small single-storey clinic beside a three-storey hospital block,
+ * both flat concrete roofs; a QR poster in the clinic window; our team with the owner. 700×560.
+ */
+import Person from './Person.astro';
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = 'Illustration: a small clinic and a three-storey hospital side by side, both with flat concrete roofs. The clinic has a violet cross sign, a nameboard for Dr. R. Barua, a glass door with a ramp and a “Scan to book” QR poster in the window; the hospital has rows of windows, a portico entrance and a vertical HOSPITAL sign. A qFree team member hands a tablet to the clinic owner under a label reading go live Wed 24 Dec.',
+} = Astro.props;
+
+// 9×9 QR-like pattern: three finder squares plus a fixed scatter.
+const qr: boolean[][] = Array.from({ length: 9 }, (_, r) =>
+  Array.from({ length: 9 }, (_, c) => {
+    const finder = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+    if (finder) return !(r === 1 && c === 1) && !(r === 1 && c === 7) && !(r === 7 && c === 1);
+    return ((r * 7 + c * 3) % 5 === 0) || ((r + c) % 4 === 1 && c > 3);
+  }),
+);
+const cell = 5;
+const qx = 92;
+const qy = 372;
+
+const hospitalCols = [410, 474, 538, 602];
+---
+
+<svg class:list={['illo', className]} viewBox="0 0 700 560" role="img" aria-label={label}>
+  <path d="M10 500 H696" class="ln"></path>
+
+  {/* ── hospital block ── */}
+  <rect x="600" y="94" width="60" height="26" class="sf"></rect>
+  <rect x="380" y="132" width="310" height="368" class="sh"></rect>
+  <rect x="372" y="120" width="326" height="12" class="sf"></rect>
+  <rect x="376" y="248" width="318" height="6" class="sf"></rect>
+  <rect x="376" y="366" width="318" height="6" class="sf"></rect>
+
+  {/* sign */}
+  <rect x="410" y="150" width="250" height="46" rx="5" class="sh"></rect>
+  <rect x="424" y="162" width="22" height="22" rx="6" class="brand"></rect>
+  <path d="M435 167 V179 M429 173 H441" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+  <text x="454" y="172" font-size="18">Jyoti Hospital</text>
+  <text x="454" y="189" font-size="11" class="t-sub">Multi‑speciality · OPD block</text>
+
+  {/* windows */}
+  {hospitalCols.map((x) => <rect x={x} y="206" width="40" height="32" rx="2" class="sf" />)}
+  {hospitalCols.map((x) => <rect x={x} y="276" width="40" height="50" rx="2" class="sf" />)}
+  {hospitalCols.map((x) => <path d={`M${x + 20} 276 V326`} class="hl" />)}
+  <rect x="410" y="410" width="40" height="50" rx="2" class="sf"></rect>
+  <rect x="630" y="410" width="40" height="50" rx="2" class="sf"></rect>
+
+  {/* vertical sign */}
+  <rect x="662" y="206" width="24" height="160" rx="3" class="ink"></rect>
+  <text transform="translate(670 240) rotate(90)" font-size="11" letter-spacing="3" class="t-white">HOSPITAL</text>
+
+  {/* portico and entrance */}
+  <rect x="486" y="404" width="100" height="8" rx="2" class="ink"></rect>
+  <rect x="490" y="412" width="5" height="88" class="sf"></rect>
+  <rect x="577" y="412" width="5" height="88" class="sf"></rect>
+  <rect x="506" y="416" width="60" height="84" rx="2" class="sf"></rect>
+  <rect x="512" y="422" width="22" height="72" rx="2" class="sh"></rect>
+  <rect x="538" y="422" width="22" height="72" rx="2" class="sh"></rect>
+  <rect x="513" y="466" width="20" height="27" class="surface"></rect>
+  <rect x="539" y="466" width="20" height="27" class="surface"></rect>
+  <path d="M516 458 H530 M542 458 H556" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+
+  {/* ── clinic ── */}
+  <rect x="270" y="228" width="34" height="22" rx="6" class="sf"></rect>
+  <rect x="50" y="262" width="290" height="238" class="sh"></rect>
+  <rect x="42" y="250" width="306" height="12" class="sf"></rect>
+
+  {/* nameboard */}
+  <rect x="90" y="280" width="220" height="50" rx="5" class="sh"></rect>
+  <rect x="104" y="294" width="22" height="22" rx="6" class="brand"></rect>
+  <path d="M115 299 V311 M109 305 H121" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+  <text x="134" y="304" font-size="18">Barua Clinic</text>
+  <text x="134" y="321" font-size="11" class="t-sub">Dr. R. Barua · MBBS, MD</text>
+
+  {/* projecting cross sign */}
+  <rect x="10" y="340" width="40" height="40" rx="7" class="brand"></rect>
+  <path d="M30 349 V371 M19 360 H41" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"></path>
+
+  {/* window with QR poster */}
+  <rect x="70" y="352" width="88" height="110" rx="3" class="sh"></rect>
+  <rect x="86" y="364" width="56" height="84" rx="5" class="sh"></rect>
+  {qr.map((row, r) => row.map((on, c) => on && <rect x={qx + c * cell} y={qy + r * cell} width={cell} height={cell} class="ink" />))}
+  <text x="114" y="438" font-size="8" text-anchor="middle" class="t-sub">Scan to book</text>
+
+  {/* canopy and glass door */}
+  <rect x="176" y="380" width="100" height="7" rx="2" class="ink"></rect>
+  <rect x="190" y="392" width="68" height="108" rx="2" class="sf"></rect>
+  <rect x="197" y="399" width="26" height="93" rx="2" class="sh"></rect>
+  <rect x="225" y="399" width="26" height="93" rx="2" class="sh"></rect>
+  <rect x="198" y="455" width="24" height="36" class="surface"></rect>
+  <rect x="226" y="455" width="24" height="36" class="surface"></rect>
+  <path d="M201 450 H219 M229 450 H247" stroke="var(--color-ink)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+  <path d="M238 412 V426 M231 419 H245" stroke="var(--color-brand)" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+
+  {/* step and ramp with handrail */}
+  <rect x="182" y="490" width="84" height="10" class="sf"></rect>
+  <path d="M182 490 L120 500 H182 Z" class="sf"></path>
+  <path d="M128 499 V472 M155 494 V467 M180 490 V462 M128 472 L180 462 H190 M128 484 L180 474" class="ln"></path>
+
+  {/* our team and the owner */}
+  <Person x={278} y={500} h={112} tone="brand" />
+  <Person x={324} y={500} h={112} flip />
+  <rect x="292" y="412" width="22" height="30" rx="3" class="sh"></rect>
+  <rect x="238" y="342" width="128" height="26" rx="13" class="ink"></rect>
+  <text x="302" y="359" font-size="12.5" text-anchor="middle" class="t-white">Go live Wed 24 Dec</text>
+</svg>

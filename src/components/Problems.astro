@@ -1,0 +1,43 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Operations from './illustrations/Operations.astro';
+import Service from './illustrations/Service.astro';
+import Decisions from './illustrations/Decisions.astro';
+import { problems } from '../data/problems';
+
+const illos = { operations: Operations, service: Service, decisions: Decisions };
+---
+
+<section id="why" aria-labelledby="why-title" class="container-page py-24 lg:py-40">
+  <div data-reveal>
+    <SectionHeading
+      id="why-title"
+      title="Three problems. One system."
+      lead="A crowded OPD wastes the desk’s day, the patient’s morning and the owner’s view of the business. qFree fixes all three."
+      titleClass="max-w-[760px]"
+      leadClass="max-w-[620px]"
+    />
+  </div>
+  <ol class="mt-14 flex flex-col gap-14 lg:mt-24 lg:gap-24">
+    {problems.map((p, i) => {
+      const Illo = illos[p.illo];
+      return (
+        <li class="grid items-center gap-8 lg:grid-cols-2 lg:gap-16" data-reveal>
+          <div class:list={['overflow-hidden rounded-tile bg-surface', i % 2 === 1 && 'lg:order-last']}>
+            <Illo />
+          </div>
+          <div class="lg:max-w-[480px]">
+            <p class="eyebrow text-muted">{p.eyebrow}</p>
+            <h3 class="statement mt-3 text-ink sm:text-[32px] lg:text-[40px]">{p.title}</h3>
+            <p class="mt-4 text-[17px] leading-[1.5] text-muted lg:text-[18px]">{p.body}</p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {p.points.map((pt) => (
+                <li class="rounded-pill border border-hairline px-3.5 py-1.5 text-[14px] font-medium text-ink">{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</section>

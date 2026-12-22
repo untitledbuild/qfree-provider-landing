@@ -1,0 +1,26 @@
+---
+/**
+ * Silhouette figure for the illustrations. Origin at the feet, centred;
+ * `h` is the full height including the head.
+ */
+interface Props {
+  x: number;
+  y: number;
+  h?: number;
+  pose?: 'stand' | 'walk' | 'sit';
+  tone?: 'ink' | 'brand' | 'muted';
+  flip?: boolean;
+}
+const { x, y, h = 100, pose = 'stand', tone = 'ink', flip = false } = Astro.props;
+const s = h / 106;
+const body = {
+  stand: 'M-13 -72 C-13 -79 -7 -82 0 -82 C7 -82 13 -79 13 -72 L14 -36 L12 0 L3 0 L2 -30 L-2 -30 L-3 0 L-12 0 L-14 -36 Z',
+  walk: 'M-13 -72 C-13 -79 -7 -82 0 -82 C7 -82 13 -79 13 -72 L14 -36 L26 -2 L18 0 L6 -28 L-6 -28 L-18 0 L-26 -2 L-14 -36 Z',
+  sit: 'M-13 -72 C-13 -79 -7 -82 0 -82 C7 -82 13 -79 13 -72 L14 -36 L32 -36 L32 0 L24 0 L24 -28 L-14 -28 Z',
+};
+---
+
+<g class={`illo-person is-${tone}`} transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
+  <circle cx="0" cy="-95" r="11"></circle>
+  <path d={body[pose]}></path>
+</g>

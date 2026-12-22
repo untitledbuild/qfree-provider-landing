@@ -3,10 +3,10 @@ export interface Step {
   body: string;
 }
 
-/** The three "How it works" steps; each is paired with a mock screen in HowItWorks.astro. */
+/** The three "How it works" steps; each is paired with a spot illustration in HowItWorks.astro. */
 export const howItWorks: Step[] = [
-  { title: 'Set your OPD rules', body: 'Days, hours, and how many serials go online.' },
-  { title: 'Patients book from home', body: 'App, website or WhatsApp. They get a serial and a time.' },
+  { title: 'Set your sessions', body: 'Morning, afternoon, evening. Serials per session, and buffers for walk‑ins.' },
+  { title: 'Patients book and pay ahead', body: 'App, website or WhatsApp. A serial, a time, a receipt.' },
   { title: 'Your desk calls the next', body: 'One tap. Everyone behind is told to leave now.' },
 ];
 

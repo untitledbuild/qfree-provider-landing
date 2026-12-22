@@ -1,50 +1,29 @@
 ---
 import Button from './Button.astro';
-import DeskQueue from './screens/DeskQueue.astro';
-import PatientPhone from './screens/PatientPhone.astro';
+import ClinicBoard from './illustrations/ClinicBoard.astro';
 import { whatsappGeneral } from '../lib/whatsapp';
-
-const captions = [
-  'Online, phone and walk‑in in one queue',
-  'Patients told when to leave home',
-  'Set up at your clinic by our team',
-];
 ---
 
-<section aria-labelledby="hero-title" class="overflow-x-clip pt-14 pb-20 sm:pt-20 lg:pt-28 lg:pb-28">
-  <div class="container-page flex flex-col items-center text-center">
-    <h1
-      id="hero-title"
-      class="max-w-[1040px] text-[44px] leading-[0.96] font-[650] tracking-[-0.045em] text-ink sm:text-[64px] lg:text-[88px] xl:text-[96px]"
-    >
-      Quick for your patients.<br />Chaos‑free for your clinic.
-    </h1>
-    <p class="mt-6 max-w-[640px] text-[18px] leading-[1.5] text-muted sm:mt-8 sm:text-[21px]">
-      qFree runs your OPD’s serials. Patients book from home and arrive near their turn; your desk runs the whole day
-      from one list.
-    </p>
-    <div class="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center">
-      <Button href={whatsappGeneral} target="_blank" rel="noopener" size="lg">Talk to us on WhatsApp</Button>
-      <Button href="#how-it-works" variant="outline" size="lg">See how it works</Button>
-    </div>
-  </div>
-
-  <div class="container-page mt-14 sm:mt-20 lg:mt-24">
-    <div class="relative mx-auto max-w-[880px]">
-      <div
-        class="absolute inset-x-[-15%] top-[-10%] bottom-[-25%] -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,#f0f0f3_0%,rgba(245,245,247,0)_100%)]"
-        aria-hidden="true"
+<section aria-labelledby="hero-title" class="container-page pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+    <div>
+      <h1
+        id="hero-title"
+        class="text-[44px] leading-[0.98] font-[650] tracking-[-0.04em] text-ink sm:text-[56px] lg:text-[60px] xl:text-[68px]"
       >
+        Quick for your patients. Chaos‑free for your clinic.
+      </h1>
+      <p class="mt-6 max-w-[520px] text-[18px] leading-[1.5] text-muted lg:text-[19px]">
+        qFree runs every doctor’s sessions, morning to evening, with buffers for walk‑ins and no‑shows. Patients book
+        and pay ahead; one desk runs all the rooms from one list.
+      </p>
+      <div class="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+        <Button href={whatsappGeneral} target="_blank" rel="noopener" size="lg">Talk to us on WhatsApp</Button>
+        <Button href="#how-it-works" variant="outline" size="lg">See how it works</Button>
       </div>
-      {/* Below sm the desk screen bleeds past the right edge so its type stays legible; the phone covers that corner. */}
-      <DeskQueue class="w-[118%] sm:w-full" />
-      <PatientPhone class="absolute right-0 -bottom-10 w-[176px] sm:right-2 sm:w-[216px] lg:-right-16 lg:w-[256px]" />
     </div>
-    <ul
-      class="mx-auto mt-20 grid max-w-[880px] gap-4 text-[15px] leading-[1.5] text-muted sm:mt-24 sm:grid-cols-3 sm:gap-8"
-      aria-label="Highlights"
-    >
-      {captions.map((c) => <li class="border-t border-hairline pt-4">{c}</li>)}
-    </ul>
+    <div class="hero-illo overflow-hidden rounded-hero bg-surface p-5 sm:p-7" data-reveal style="--reveal-delay:120ms">
+      <ClinicBoard />
+    </div>
   </div>
 </section>

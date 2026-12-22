@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./mock.css" layer(components);
+@import "./illo.css" layer(components);
 
 /*
  * Design tokens for the v3 "product screens" look: near-black on white,
@@ -140,6 +141,13 @@
 /* Large statement line (commitments, tile titles). */
 @utility statement {
   @apply text-[22px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[28px];
+}
+
+/* Hero board tile: keeps the board's shape from sm up; on phones a fixed height crops to the top-left (morning columns, front desk). */
+@utility hero-illo {
+  aspect-ratio: 680 / 600;
+  & > svg { width: 100%; height: 100%; }
+  @media (width < 40rem) { aspect-ratio: auto; height: 440px; }
 }
 
 @utility sr-only-focusable {

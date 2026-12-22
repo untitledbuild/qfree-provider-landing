@@ -101,19 +101,6 @@
   color: var(--color-ok);
 }
 
-.mk-status {
-  font-size: 0.75em;
-  font-weight: 600;
-  color: var(--color-muted);
-  white-space: nowrap;
-}
-.mk-status.is-arrived {
-  color: var(--color-ok);
-}
-.mk-status.is-onway {
-  color: var(--color-brand-deep);
-}
-
 .mk-btn {
   display: inline-flex;
   align-items: center;
@@ -162,130 +149,6 @@
   }
 }
 
-.mk-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.5em;
-  height: 6.5em;
-}
-.mk-bars > i {
-  display: block;
-  flex: 1;
-  height: calc(var(--v) * 1%);
-  border-radius: 0.3em 0.3em 0 0;
-  background: var(--color-ink);
-}
-.mk-bars > i.is-peak {
-  background: var(--color-brand);
-}
-
-.mk-meter {
-  height: 0.5em;
-  border-radius: 999px;
-  background: var(--color-surface-2);
-  overflow: hidden;
-}
-.mk-meter > i {
-  display: block;
-  height: 100%;
-  width: calc(var(--v) * 1%);
-  border-radius: 999px;
-  background: var(--color-ink);
-}
-.mk-meter > i.is-brand {
-  background: var(--color-brand);
-}
-
-.mk-bubble {
-  max-width: 88%;
-  padding: 0.7em 0.9em;
-  border-radius: 1.1em;
-  border-bottom-left-radius: 0.35em;
-  background: var(--color-surface);
-  font-size: 0.8125em;
-  line-height: 1.4;
-}
-.mk-bubble.is-out {
-  margin-left: auto;
-  border-radius: 1.1em;
-  border-bottom-right-radius: 0.35em;
-  background: var(--color-ink);
-  color: #fff;
-}
-
-.mk-toggle {
-  position: relative;
-  display: inline-block;
-  flex: none;
-  width: 2.6em;
-  height: 1.55em;
-  border-radius: 999px;
-  background: var(--color-ok);
-}
-.mk-toggle::after {
-  content: "";
-  position: absolute;
-  top: 0.15em;
-  left: 1.2em;
-  width: 1.25em;
-  height: 1.25em;
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
-}
-.mk-toggle.is-off {
-  background: var(--color-surface-2);
-}
-.mk-toggle.is-off::after {
-  left: 0.15em;
-}
-
-.mk-day {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2em;
-  height: 2em;
-  border-radius: 999px;
-  background: var(--color-ink);
-  color: #fff;
-  font-size: 0.75em;
-  font-weight: 600;
-}
-.mk-day.is-off {
-  background: var(--color-surface-2);
-  color: var(--color-muted);
-}
-
-.mk-check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  width: 1.5em;
-  height: 1.5em;
-  border-radius: 999px;
-  background: var(--color-ok);
-  color: #fff;
-}
-.mk-check > svg {
-  width: 0.8em;
-  height: 0.8em;
-}
-
-.mk-toast {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.6em 0.9em;
-  border-radius: 999px;
-  background: var(--color-ink);
-  color: #fff;
-  font-size: 0.8125em;
-  font-weight: 500;
-  box-shadow: var(--shadow-screen);
-}
-
 /* Phone frame. */
 .mk-phone {
   padding: 0.5em;
@@ -311,48 +174,6 @@
   height: 1.3em;
   border-radius: 999px;
   background: var(--color-ink);
-}
-
-/* Browser chrome. */
-.mk-browser {
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.7em 1em;
-  border-bottom: 1px solid var(--color-hairline);
-  background: var(--color-surface);
-}
-.mk-browser > i {
-  width: 0.6em;
-  height: 0.6em;
-  border-radius: 999px;
-  background: var(--color-surface-2);
-  border: 1px solid #d9d9de;
-}
-.mk-url {
-  flex: 1;
-  margin-left: 0.4em;
-  padding: 0.35em 0.8em;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--color-hairline);
-  font-size: 0.75em;
-  color: var(--color-muted);
-}
-
-/* Stat tile inside the analytics screen. */
-.mk-stat {
-  padding: 0.9em 1em;
-  border-radius: 0.9em;
-  background: var(--color-surface);
-}
-.mk-stat b {
-  display: block;
-  margin-top: 0.15em;
-  font-size: 1.6em;
-  line-height: 1;
-  font-weight: 600;
-  letter-spacing: -0.03em;
 }
 
 /* Narrow desk screens drop the status column so names and chips keep their size. */
