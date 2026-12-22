@@ -1,0 +1,31 @@
+---
+/** The SMS messages a patient gets. Design width 360px (--cols 22.5). */
+import { clinic, reminders } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `Three SMS messages to a patient: a reminder the evening before, a "leave by" message once the serial is close, and a new time when the doctor is running late.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 22.5" aria-hidden="true">
+    <div class="mk-bar">
+      <span class="mk-title">Messages</span>
+      <span class="mk-sub">SMS · {clinic.doctor}</span>
+    </div>
+    <div class="flex flex-col gap-[0.9em] px-[1.25em] py-[1.1em]">
+      {reminders.map((r) => (
+        <div>
+          <p class="mk-sub text-[0.6875em]">{r.when}</p>
+          <div class="mk-bubble mt-[0.3em]">{r.text}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

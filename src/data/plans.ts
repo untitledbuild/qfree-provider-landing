@@ -3,11 +3,12 @@ export interface Plan {
   name: string;
   price: string;
   period: string;
+  /** Small label beside the name; empty for none. */
   chip: string;
   tagline: string;
   features: string[];
   cta: string;
-  /** Visually emphasised (dark card). */
+  /** The recommended plan: ink border. */
   featured?: boolean;
   /** Not yet available; CTA joins a waitlist. */
   comingSoon?: boolean;
@@ -19,28 +20,28 @@ export const plans: Plan[] = [
     name: 'Basic',
     price: '₹0',
     period: '/month',
-    chip: 'Free for one doctor',
-    tagline: 'The essentials to take your OPD online.',
+    chip: '',
+    tagline: 'One doctor’s OPD online.',
     features: [
       'Online booking and queue management',
-      'Your own booking page at qfree.health/your‑clinic',
+      'Your page at qfree.health/your‑clinic',
       '1 doctor seat',
       'Core features',
     ],
-    cta: 'Start free',
+    cta: 'Start on Basic',
   },
   {
     id: 'premium',
     name: 'Premium',
     price: '₹1,499',
     period: '/month',
-    chip: 'Most clinics',
-    tagline: 'Everything in Basic, without the limits.',
+    chip: 'Recommended',
+    tagline: 'The whole clinic on one system.',
     features: [
-      'No limit on doctors or features, within a fair‑use policy',
-      'Hybrid queue: walk‑in, phone and online patients in one list',
+      'Unlimited doctors and features, within fair use',
+      'Hybrid queue: walk‑in, phone and online in one list',
       'Doctor’s web and mobile app',
-      'Your clinic’s own address, like yourclinic.qfree.health',
+      'Your own address, like yourclinic.qfree.health',
     ],
     cta: 'Talk to us',
     featured: true,
@@ -51,12 +52,11 @@ export const plans: Plan[] = [
     price: '₹4,999',
     period: '/month',
     chip: 'Coming soon',
-    tagline: 'Everything in Premium, plus your own web presence.',
+    tagline: 'Premium, plus your own web presence.',
     features: [
       'Everything in Premium',
       'Your own domain, set up and managed by us',
-      'Digital presence management',
-      'A clinic website, static or dynamic. Static sites usually cost nothing extra; complex builds are quoted.',
+      'A clinic website; static sites usually cost nothing extra',
       'Analytics and business insights',
     ],
     cta: 'Join the waitlist',
@@ -65,8 +65,8 @@ export const plans: Plan[] = [
 ];
 
 /** Shown under the tiers; true on every plan. */
-export const everyPlan: { label: string; value: string }[] = [
-  { label: 'Joining, setup and training', value: 'Free' },
-  { label: 'Commission on your consultation fee', value: 'None' },
-  { label: 'Walk‑in and phone patients', value: 'No extra charge' },
+export const everyPlan: string[] = [
+  'Setup and training at your clinic, included',
+  'No commission on your consultation fee',
+  'Walk‑in and phone patients, included',
 ];

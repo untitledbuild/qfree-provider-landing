@@ -1,31 +1,43 @@
 ---
 import { site } from '../config';
+import { whatsappGeneral } from '../lib/whatsapp';
 
 const links = [
-  { href: '#questions', label: 'Questions' },
-  { href: '#pricing', label: 'Pricing' },
+  { href: '#why', label: 'Why qFree' },
+  { href: '#pricing', label: 'Plans' },
+  { href: '#questions', label: 'FAQ' },
   { href: site.signInUrl, label: 'Clinic sign in' },
 ];
+const item = 'inline-flex min-h-10 items-center text-[15px] leading-6 text-muted transition-colors hover:text-ink lg:min-h-8';
 ---
 
-<footer class="container-page pt-[72px] pb-12">
-  <div class="flex flex-col gap-6 border-t border-line pt-8 lg:flex-row lg:items-center lg:border-0 lg:pt-0">
-    <div class="flex flex-wrap items-baseline gap-x-[44px] gap-y-3">
-      <a href="#top" class="flex items-baseline gap-4 rounded-full">
-        <span class="text-[18px] font-bold leading-[28.8px] tracking-brand text-ink">{site.name}</span>
+<footer class="container-page pt-16 pb-10 lg:pt-20">
+  <div class="grid gap-10 border-t border-hairline pt-10 md:grid-cols-[minmax(0,1fr)_auto_auto] md:gap-x-16 lg:gap-x-24">
+    <div>
+      <a href="#top" class="inline-flex items-baseline gap-3 rounded-full">
+        <span class="text-[20px] font-bold leading-8 tracking-brand text-ink">{site.name}</span>
         <span class="text-[15px] font-medium leading-6 text-muted">{site.audience}</span>
       </a>
-      <p class="text-[14px] leading-[22.4px] text-muted">{site.company} · {site.location}</p>
-      <ul class="flex flex-wrap gap-x-[43px] gap-y-2">
+      <p class="mt-3 max-w-[360px] text-[15px] leading-6 text-muted">Appointments, front desk and analytics for clinics.</p>
+      <p class="mt-3 text-[14px] leading-[22px] text-muted">{site.company} · {site.location}</p>
+    </div>
+    <div>
+      <p class="eyebrow text-muted">Contact</p>
+      <ul class="mt-3 flex flex-col">
+        <li><a href={`mailto:${site.email}`} class={item}>{site.email}</a></li>
+        <li>
+          <a href={whatsappGeneral} target="_blank" rel="noopener" class={item}>{site.whatsappDisplay} on WhatsApp</a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow text-muted">Site</p>
+      <ul class="mt-3 flex flex-col">
         {links.map((l) => (
-          <li>
-            <a href={l.href} class="inline-flex min-h-11 items-center text-[14px] leading-[22.4px] text-muted transition-colors hover:text-ink lg:min-h-0">
-              {l.label}
-            </a>
-          </li>
+          <li><a href={l.href} class={item}>{l.label}</a></li>
         ))}
       </ul>
     </div>
-    <p class="text-[14px] leading-[22.4px] text-muted lg:ml-auto">© {site.copyrightYear} {site.name} LLP</p>
   </div>
+  <p class="mt-10 text-[14px] leading-[22px] text-muted">© {site.copyrightYear} {site.company}</p>
 </footer>

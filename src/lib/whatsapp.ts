@@ -5,12 +5,8 @@ export function whatsappLink(message: string): string {
   return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Generic "WhatsApp us" link used by the FAQ and CTA copy. */
-export const whatsappGeneral = whatsappLink('Hi qFree, I have a question about qFree for clinics.');
-
-export function callbackMessage(mobile: string): string {
-  return `Hi qFree, please call me back about bringing my clinic online.\nMy number: +91 ${mobile}`;
-}
+/** Generic "WhatsApp us" link used by the hero, FAQ, contact card and footer. */
+export const whatsappGeneral = whatsappLink('Hi qFree, I’d like to know more about qFree for my clinic.');
 
 export interface LeadFields {
   clinic: string;
@@ -23,7 +19,7 @@ export interface LeadFields {
 
 export function leadMessage(f: LeadFields): string {
   const lines = [
-    'Hi qFree, I would like to bring my clinic online.',
+    'Hi qFree, I’d like a walkthrough of qFree for my clinic.',
     `Clinic: ${f.clinic}`,
     `Name: ${f.name}`,
     `Mobile: +91 ${f.mobile}`,

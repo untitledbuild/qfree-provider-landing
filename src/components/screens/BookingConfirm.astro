@@ -1,0 +1,43 @@
+---
+/** Booking confirmation plus the SMS the patient gets. Design width 360px (--cols 22.5). */
+import Check from './Check.astro';
+import { clinic, patient } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `Booking confirmation: serial ${patient.serial} with ${clinic.doctor} on ${clinic.nextDate}, ${clinic.session}, and the SMS that tells the patient we will message when it is close.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 22.5" aria-hidden="true">
+    <div class="px-[1.25em] pt-[1.2em] pb-[1.1em]">
+      <div class="flex items-center gap-[0.6em]">
+        <Check />
+        <span class="mk-title">Serial confirmed</span>
+      </div>
+      <div class="mt-[1em] flex items-end justify-between gap-[1em]">
+        <div>
+          <p class="mk-label">Your serial</p>
+          <p class="mk-serial mt-[0.15em]">{patient.serial}</p>
+        </div>
+        <div class="text-right">
+          <p class="text-[0.9375em] font-semibold">{clinic.doctor}</p>
+          <p class="mk-sub">{clinic.nextDate} · {clinic.session}</p>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-hairline bg-surface px-[1.25em] pt-[1em] pb-[1.1em]">
+      <p class="mk-label">SMS to patient</p>
+      <div class="mk-bubble mt-[0.6em] bg-white">
+        Your serial {patient.serial} with {clinic.doctor} is confirmed for {clinic.nextDate}, {clinic.session}. We’ll message you when it’s close.
+      </div>
+      <p class="mk-sub mt-[0.4em] text-[0.6875em]">18:02</p>
+    </div>
+  </div>
+</div>

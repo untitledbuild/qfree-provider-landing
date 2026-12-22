@@ -1,7 +1,7 @@
 ---
 /**
  * Pill button. Renders an <a> when `href` is given, otherwise a <button>.
- * Sizes follow the Figma pills: 44px (nav), 50px (section CTAs), 52px (hero form).
+ * Sizes: 44px (nav), 48px (section CTAs), 56px (hero).
  */
 interface Props {
   href?: string;
@@ -22,16 +22,16 @@ const {
 } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center whitespace-nowrap rounded-pill text-[16px] font-semibold leading-[25.6px] transition-colors duration-150';
+  'inline-flex items-center justify-center whitespace-nowrap rounded-pill font-semibold tracking-[-0.01em] transition-colors duration-150';
 const sizes = {
-  sm: 'h-11 px-6',
-  md: 'h-[50px] px-6',
-  lg: 'h-[52px] px-[26px]',
+  sm: 'h-11 px-5 text-[15px]',
+  md: 'h-12 px-6 text-[16px]',
+  lg: 'h-14 px-7 text-[17px]',
 };
 const variants = {
-  primary: 'bg-ink text-white hover:bg-[#1b3450] active:bg-[#0a1724]',
-  outline: 'border border-line bg-white text-ink hover:border-[#c9d6e3] hover:bg-surface',
-  light: 'bg-white text-ink hover:bg-surface-2',
+  primary: 'bg-ink text-white hover:bg-[#2a2a2e] active:bg-[#2a2a2e]',
+  outline: 'border border-hairline bg-white text-ink hover:border-[#c7c7cc] hover:bg-surface',
+  light: 'bg-white text-ink hover:bg-[#e8e8ed]',
 };
 const Tag = href ? 'a' : 'button';
 ---

@@ -2,24 +2,26 @@
 import Logo from '../assets/icons/logo-mark.svg';
 import Button from './Button.astro';
 import { site } from '../config';
+import { whatsappGeneral } from '../lib/whatsapp';
 
 const links = [
+  { href: '#why', label: 'Why qFree' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '#what-you-get', label: 'What you get' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#questions', label: 'Questions' },
+  { href: '#platform', label: 'Platform' },
+  { href: '#pricing', label: 'Plans' },
+  { href: '#questions', label: 'FAQ' },
 ];
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/70 bg-white/92 backdrop-blur-md">
-  <nav aria-label="Primary" class="mx-auto flex h-[69px] w-full max-w-[1056px] items-center gap-4 px-5 sm:px-8 min-[1130px]:px-0">
+<header class="sticky top-0 z-50 border-b border-hairline bg-white/90 backdrop-blur-md">
+  <nav aria-label="Primary" class="mx-auto flex h-[69px] w-full max-w-[1200px] items-center gap-4 px-5 sm:px-8">
     <a href="#top" class="flex shrink-0 items-center gap-[9px] rounded-full" aria-label="qFree for clinics. Back to top">
       <Logo aria-hidden="true" />
       <span class="text-[21px] font-bold leading-[33.6px] tracking-brand text-ink">{site.name}</span>
       <span class="ml-[7px] hidden text-[15px] font-medium leading-6 text-muted sm:inline">{site.audience}</span>
     </a>
 
-    <ul class="mx-auto hidden items-center gap-[31px] lg:flex">
+    <ul class="mx-auto hidden items-center gap-7 lg:flex">
       {links.map((l) => (
         <li>
           <a href={l.href} class="inline-flex min-h-11 items-center text-[15px] font-medium leading-6 text-muted transition-colors hover:text-ink">
@@ -33,7 +35,7 @@ const links = [
       <div class="hidden sm:block">
         <Button href={site.signInUrl} variant="outline" size="sm">Sign in</Button>
       </div>
-      <Button href="#contact" size="sm">Get started</Button>
+      <Button href="#contact" size="sm">Talk to us</Button>
       <button
         type="button"
         class="group inline-flex size-11 items-center justify-center rounded-full text-ink hover:bg-surface lg:hidden"
@@ -52,8 +54,8 @@ const links = [
     </div>
   </nav>
 
-  <div id="mobile-menu" class="border-t border-line bg-white lg:hidden" hidden>
-    <ul class="mx-auto flex w-full max-w-[1056px] flex-col px-5 py-2 sm:px-8">
+  <div id="mobile-menu" class="border-t border-hairline bg-white lg:hidden" hidden>
+    <ul class="mx-auto flex w-full max-w-[1200px] flex-col px-5 py-2 sm:px-8">
       {links.map((l) => (
         <li>
           <a href={l.href} class="flex min-h-12 items-center text-[16px] font-medium text-ink">
@@ -63,6 +65,12 @@ const links = [
       ))}
       <li class="sm:hidden">
         <a href={site.signInUrl} class="flex min-h-12 items-center text-[16px] font-medium text-ink">Sign in</a>
+      </li>
+      <li class="mt-2 flex flex-wrap gap-x-5 gap-y-1 border-t border-hairline pt-3 pb-3 text-[14px] text-muted">
+        <a href={`mailto:${site.email}`} class="inline-flex min-h-10 items-center hover:text-ink">{site.email}</a>
+        <a href={whatsappGeneral} target="_blank" rel="noopener" class="inline-flex min-h-10 items-center hover:text-ink">
+          {site.whatsappDisplay} on WhatsApp
+        </a>
       </li>
     </ul>
   </div>

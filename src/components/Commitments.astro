@@ -1,0 +1,29 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { principles } from '../data/features';
+---
+
+<section aria-labelledby="commitments-title" class="container-page py-24 lg:py-40">
+  <div class="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
+    <div data-reveal>
+      <SectionHeading
+        id="commitments-title"
+        title="Our commitments."
+        lead="qFree is the system your clinic runs on, not a marketplace that ranks you."
+        leadClass="max-w-[400px]"
+      />
+    </div>
+    <ol class="border-t border-hairline">
+      {principles.map((p, i) => (
+        <li
+          class="grid gap-2 border-b border-hairline py-7 sm:grid-cols-[minmax(0,1fr)_minmax(0,300px)] sm:items-baseline sm:gap-8 lg:py-9"
+          data-reveal
+          style={`--reveal-delay:${i * 90}ms`}
+        >
+          <h3 class="statement text-ink sm:text-[32px]">{p.title}</h3>
+          <p class="text-[16px] leading-[1.5] text-muted sm:text-[17px]">{p.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

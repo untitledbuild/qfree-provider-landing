@@ -1,89 +1,50 @@
 ---
-import { Image } from 'astro:assets';
-import hero from '../assets/img/hero.jpg';
-import Dot from '../assets/icons/dot.svg';
 import Button from './Button.astro';
+import DeskQueue from './screens/DeskQueue.astro';
+import PatientPhone from './screens/PatientPhone.astro';
+import { whatsappGeneral } from '../lib/whatsapp';
 
-const highlights = ['Free to start', 'No commission on your fee'];
+const captions = [
+  'Online, phone and walk‑in in one queue',
+  'Patients told when to leave home',
+  'Set up at your clinic by our team',
+];
 ---
 
-<section aria-labelledby="hero-title" class="px-3 pt-4 sm:px-5 lg:px-[29px] lg:pt-[29px]">
-  <div class="relative overflow-hidden rounded-[28px] bg-surface-2 sm:rounded-hero">
-    <div class="absolute inset-0" aria-hidden="true">
-      <Image
-        src={hero}
-        alt=""
-        widths={[640, 960, 1382, 1672]}
-        sizes="(min-width: 1440px) 1382px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        class="h-full w-full object-cover object-[68%_30%] md:object-[53%_50%]"
-      />
-      <div
-        class="absolute inset-0 bg-[linear-gradient(0deg,rgba(255,255,255,0.97)_42%,rgba(255,255,255,0.9)_52%,rgba(255,255,255,0.35)_66%,rgba(255,255,255,0)_80%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.97)_0%,rgba(255,255,255,0.9)_40%,rgba(255,255,255,0.35)_56%,rgba(255,255,255,0)_66%)]"
-      >
-      </div>
-    </div>
-
-    <div class="relative flex flex-col gap-8 px-6 pt-[46vw] pb-10 sm:px-10 md:max-w-[760px] lg:max-w-[788px] md:gap-[37px] md:py-[120px] lg:pt-[157px] lg:pb-[157px] lg:pl-[149px] lg:pr-0">
-      <div class="flex flex-col gap-5 md:max-w-[590px]">
-        <div class="flex flex-col gap-[9px]">
-          <h1
-            id="hero-title"
-            class="text-[40px] leading-[1.06] font-semibold tracking-[-1.2px] text-ink sm:text-[52px] lg:text-[64px] lg:leading-[67.8px] lg:tracking-display"
-          >
-            Online appointments for your Clinic
-          </h1>
-          <p class="text-[17px] leading-[1.6] text-muted lg:text-[18px] lg:leading-[28.8px]">
-            Patients book a serial from home and arrive near their turn. You get a front‑desk app, patient reminders and
-            clinic analytics.
-          </p>
-        </div>
-        <ul class="flex flex-wrap gap-[7px]" aria-label="Highlights">
-          {highlights.map((text) => (
-            <li class="inline-flex h-[38px] items-center gap-[7px] rounded-pill bg-mint pr-5 pl-[14px] text-[14px] font-semibold leading-[22.4px] text-ink">
-              <Dot aria-hidden="true" />
-              {text}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <form class="flex w-full max-w-[639px] flex-col gap-4" data-callback-form novalidate>
-        <div class="flex flex-col gap-[9px] sm:flex-row sm:items-center">
-          <label for="hero-mobile" class="sr-only">Your mobile number</label>
-          <div class="flex h-[52px] flex-1 items-center rounded-pill border border-line bg-white pl-[18px] transition-colors focus-within:border-blue">
-            <span class="text-[17px] leading-[27.2px] text-muted" aria-hidden="true">+91</span>
-            <input
-              id="hero-mobile"
-              name="mobile"
-              type="tel"
-              inputmode="numeric"
-              autocomplete="tel-national"
-              required
-              pattern="[6-9][0-9]{9}"
-              maxlength="10"
-              placeholder="Your mobile number"
-              class="h-full w-full rounded-r-pill bg-transparent pr-5 pl-[10px] text-[16px] leading-[25.6px] text-ink outline-none"
-            />
-          </div>
-          <Button type="submit" size="lg" class="shrink-0">Get a call back</Button>
-        </div>
-        <p class="text-[14px] leading-[22.4px] text-[#b42318]" role="alert" data-form-error hidden></p>
-        <p class="text-[14px] leading-[22.4px] text-muted">We call you back and set up your clinic for you.</p>
-        <p class="text-[14px] leading-[22.4px] text-green" role="status" aria-live="polite" data-form-status hidden></p>
-      </form>
+<section aria-labelledby="hero-title" class="overflow-x-clip pt-14 pb-20 sm:pt-20 lg:pt-28 lg:pb-28">
+  <div class="container-page flex flex-col items-center text-center">
+    <h1
+      id="hero-title"
+      class="max-w-[1040px] text-[44px] leading-[0.96] font-[650] tracking-[-0.045em] text-ink sm:text-[64px] lg:text-[88px] xl:text-[96px]"
+    >
+      Quick for your patients.<br />Chaos‑free for your clinic.
+    </h1>
+    <p class="mt-6 max-w-[640px] text-[18px] leading-[1.5] text-muted sm:mt-8 sm:text-[21px]">
+      qFree runs your OPD’s serials. Patients book from home and arrive near their turn; your desk runs the whole day
+      from one list.
+    </p>
+    <div class="mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center">
+      <Button href={whatsappGeneral} target="_blank" rel="noopener" size="lg">Talk to us on WhatsApp</Button>
+      <Button href="#how-it-works" variant="outline" size="lg">See how it works</Button>
     </div>
   </div>
+
+  <div class="container-page mt-14 sm:mt-20 lg:mt-24">
+    <div class="relative mx-auto max-w-[880px]">
+      <div
+        class="absolute inset-x-[-15%] top-[-10%] bottom-[-25%] -z-10 bg-[radial-gradient(55%_55%_at_50%_50%,#f0f0f3_0%,rgba(245,245,247,0)_100%)]"
+        aria-hidden="true"
+      >
+      </div>
+      {/* Below sm the desk screen bleeds past the right edge so its type stays legible; the phone covers that corner. */}
+      <DeskQueue class="w-[118%] sm:w-full" />
+      <PatientPhone class="absolute right-0 -bottom-10 w-[176px] sm:right-2 sm:w-[216px] lg:-right-16 lg:w-[256px]" />
+    </div>
+    <ul
+      class="mx-auto mt-20 grid max-w-[880px] gap-4 text-[15px] leading-[1.5] text-muted sm:mt-24 sm:grid-cols-3 sm:gap-8"
+      aria-label="Highlights"
+    >
+      {captions.map((c) => <li class="border-t border-hairline pt-4">{c}</li>)}
+    </ul>
+  </div>
 </section>
-
-<script>
-  import { whatsappLink, callbackMessage } from '../lib/whatsapp';
-  import { wireForm } from '../lib/forms';
-
-  const form = document.querySelector<HTMLFormElement>('[data-callback-form]');
-  if (form) {
-    wireForm(form, (data) => whatsappLink(callbackMessage(String(data.get('mobile') ?? '').trim())));
-  }
-</script>

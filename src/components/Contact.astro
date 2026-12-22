@@ -6,44 +6,46 @@ import { contactSteps } from '../data/steps';
 import { site } from '../config';
 import { whatsappGeneral } from '../lib/whatsapp';
 
-const label = 'mb-1 block text-[14px] font-semibold leading-[22.4px] text-muted';
+const label = 'mb-1 block text-[14px] font-semibold leading-[22px] text-muted';
 const field =
-  'h-[50px] w-full rounded-[14px] border border-line bg-field px-[14px] text-[16px] text-ink transition-colors outline-none focus:border-blue focus-visible:outline-none aria-[invalid=true]:border-[#b42318]';
-const link = 'font-semibold text-ink underline decoration-line underline-offset-[3px] transition-colors hover:decoration-ink';
+  'h-[50px] w-full rounded-[12px] border border-hairline bg-white px-[14px] text-[16px] text-ink transition-colors outline-none focus:border-ink focus-visible:outline-none aria-[invalid=true]:border-error';
+const link = 'font-semibold text-white underline decoration-white/40 underline-offset-[3px] transition-colors hover:decoration-white';
 ---
 
-<section id="contact" aria-labelledby="contact-title" class="px-3 sm:px-5 lg:px-[29px]">
-  <div class="rounded-[28px] bg-[linear-gradient(152.9deg,#ece7f7_0%,#dcebf8_35.714%,#ddf1e5_71.429%)] py-12 sm:rounded-hero lg:py-[86px]">
-    <div class="container-page grid gap-10 lg:grid-cols-2 lg:gap-[58px]">
-      <div>
+<section id="contact" aria-labelledby="contact-title" class="px-3 pb-4 sm:px-5 lg:px-[29px]">
+  <div class="on-dark rounded-[24px] bg-dark py-12 text-white sm:rounded-hero lg:py-[96px]">
+    <div class="container-page grid gap-12 lg:grid-cols-2 lg:gap-[64px]">
+      <div data-reveal>
         <SectionHeading
           id="contact-title"
-          title="Give your patients their mornings back"
-          titleClass="max-w-[476px]"
-          lead="Leave a few details and our Nagaon team will call you to plan a visit."
-          leadClass="max-w-[537px]"
+          tone="dark"
+          title="Give your patients their mornings back, and your clinic a calmer day."
+          titleClass="max-w-[560px] lg:text-[52px]"
+          lead="Leave your details and we’ll call to plan a visit."
+          leadClass="max-w-[480px]"
         />
-        <ol class="mt-7 flex flex-col gap-3">
+        <ol class="mt-9 flex flex-col gap-3">
           {contactSteps.map((step, i) => (
-            <li class="flex gap-4 rounded-[20px] bg-white/60 px-[18px] pt-4 pb-[14px]">
-              <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-white text-[15px] font-bold text-blue" aria-hidden="true">
+            <li class="flex items-start gap-4 rounded-[18px] bg-dark-2 px-5 py-4">
+              <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-[14px] font-semibold text-white tabular-nums" aria-hidden="true">
                 {i + 1}
               </span>
               <div>
-                <h3 class="text-[16.5px] font-bold leading-[24.8px] text-ink">{step.title}</h3>
-                <p class="mt-[2px] text-[15.5px] leading-[23.3px] text-muted">{step.body}</p>
+                <h3 class="text-[17px] leading-[1.5] font-semibold text-white">{step.title}</h3>
+                <p class="text-[15.5px] leading-[1.5] text-dark-muted">{step.body}</p>
               </div>
             </li>
           ))}
         </ol>
-        <p class="mt-7 text-[14px] leading-[22.4px] text-muted">
-          Rather talk now? Email <a href={`mailto:${site.email}`} class={link}>{site.email}</a> or{' '}<a href={whatsappGeneral} target="_blank" rel="noopener" class={link}>WhatsApp us</a>.
+        <p class="mt-8 text-[15px] leading-[1.6] text-dark-muted">
+          Rather talk now? Email <a href={`mailto:${site.email}`} class={link}>{site.email}</a> or WhatsApp{' '}
+          <a href={whatsappGeneral} target="_blank" rel="noopener" class={link}>{site.whatsappDisplay}</a>.
         </p>
       </div>
 
-      <form class="rounded-card bg-white p-6 sm:p-10 lg:mt-1" data-lead-form novalidate>
-        <h3 class="text-[24px] font-semibold leading-[30px] tracking-title text-ink">Bring my clinic online</h3>
-        <p class="mt-2 text-[14px] leading-[22.4px] text-green" data-plan-note hidden>
+      <form class="rounded-tile bg-white p-6 text-ink sm:p-10" data-lead-form novalidate data-reveal style="--reveal-delay:120ms">
+        <h3 class="text-[24px] leading-[1.2] font-semibold tracking-[-0.02em] text-ink">Request a walkthrough</h3>
+        <p class="mt-2 text-[14px] leading-[22px] text-brand" data-plan-note hidden>
           Interested in: <strong data-plan-name></strong>
         </p>
         <input type="hidden" name="plan" value="" />
@@ -59,7 +61,7 @@ const link = 'font-semibold text-ink underline decoration-line underline-offset-
           </div>
           <div>
             <label for="lead-mobile" class={label}>Mobile</label>
-            <div class:list={[field, 'flex items-center gap-2 px-0 pl-[14px] focus-within:border-blue']}>
+            <div class:list={[field, 'flex items-center gap-2 px-0 pl-[14px] focus-within:border-ink']}>
               <span class="text-[16px] text-muted" aria-hidden="true">+91</span>
               <input
                 id="lead-mobile"
@@ -70,7 +72,7 @@ const link = 'font-semibold text-ink underline decoration-line underline-offset-
                 required
                 pattern="[6-9][0-9]{9}"
                 maxlength="10"
-                class="h-full w-full rounded-r-[14px] bg-transparent pr-[14px] text-[16px] text-ink outline-none"
+                class="h-full w-full rounded-r-[12px] bg-transparent pr-[14px] text-[16px] text-ink outline-none"
               />
             </div>
           </div>
@@ -94,10 +96,10 @@ const link = 'font-semibold text-ink underline decoration-line underline-offset-
           </div>
         </div>
 
-        <p class="mt-3 text-[14px] leading-[22.4px] text-[#b42318]" role="alert" data-form-error hidden></p>
-        <Button type="submit" class="mt-4 w-full">Request a call back</Button>
-        <p class="mt-[18px] text-[14px] leading-[22.4px] text-muted">We’ll only use this to call you.</p>
-        <p class="mt-2 text-[14px] leading-[22.4px] text-green" role="status" aria-live="polite" data-form-status hidden></p>
+        <p class="mt-3 text-[14px] leading-[22px] text-error" role="alert" data-form-error hidden></p>
+        <Button type="submit" class="mt-4 w-full">Request a walkthrough</Button>
+        <p class="mt-[18px] text-[14px] leading-[22px] text-muted">We’ll only use this to call you.</p>
+        <p class="mt-2 text-[14px] leading-[22px] text-ok" role="status" aria-live="polite" data-form-status hidden></p>
       </form>
     </div>
   </div>
@@ -113,7 +115,7 @@ const link = 'font-semibold text-ink underline decoration-line underline-offset-
     const note = form.querySelector<HTMLElement>('[data-plan-note]');
     const noteName = form.querySelector<HTMLElement>('[data-plan-name]');
 
-    // Plan CTAs in the pricing section carry the plan name into the form.
+    // Plan CTAs in the plans section carry the plan name into the form.
     document.querySelectorAll<HTMLElement>('[data-plan]').forEach((el) => {
       el.addEventListener('click', () => {
         const plan = el.dataset.plan ?? '';

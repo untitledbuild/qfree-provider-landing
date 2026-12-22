@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import PatientPhone from './screens/PatientPhone.astro';
+import CallNext from './screens/CallNext.astro';
+import waitingCalm from '../assets/img/waiting-calm.jpg';
+import frontDesk from '../assets/img/front-desk.jpg';
+import { pillars } from '../data/why';
+
+// Crops keep the focus on the room and the desk rather than on faces.
+const media = [
+  { image: waitingCalm, alt: 'A bright, quiet clinic waiting area with only a couple of patients seated', crop: 'object-[40%_55%]' },
+  { image: frontDesk, alt: 'A receptionist at a tidy clinic front desk, holding a tablet', crop: 'object-left origin-[25%_60%] scale-[1.45]' },
+];
+---
+
+<section id="why" aria-labelledby="why-title" class="bg-surface py-24 lg:py-40">
+  <div class="container-page">
+    <div data-reveal>
+      <SectionHeading id="why-title" title="Built for both sides of the desk." titleClass="max-w-[760px]" />
+    </div>
+    <div class="mt-12 grid gap-6 lg:mt-16 lg:grid-cols-2">
+      {pillars.map((p, i) => (
+        <article
+          class="overflow-hidden rounded-tile border border-hairline bg-white"
+          data-reveal
+          style={`--reveal-delay:${i * 120}ms`}
+        >
+          <div class="relative aspect-[4/3] bg-surface-2">
+            <Image
+              src={media[i].image}
+              alt={media[i].alt}
+              widths={[480, 760, 1140]}
+              sizes="(min-width: 1024px) 580px, 100vw"
+              loading="lazy"
+              decoding="async"
+              class:list={['h-full w-full object-cover saturate-[.9]', media[i].crop]}
+            />
+            {i === 0 ? (
+              <PatientPhone class="absolute right-5 bottom-0 w-[172px] translate-y-[14%] sm:right-8 sm:w-[196px]" />
+            ) : (
+              <CallNext class="absolute right-5 bottom-0 w-[236px] translate-y-[18%] sm:right-8 sm:w-[280px]" />
+            )}
+          </div>
+          <div class="px-7 pt-16 pb-8 sm:px-9 sm:pt-20 sm:pb-10">
+            <p class="eyebrow text-muted">{p.eyebrow}</p>
+            <h3 class="statement mt-3 text-ink sm:text-[32px]">{p.title}</h3>
+            <p class="mt-3 max-w-[460px] text-[17px] leading-[1.5] text-muted">{p.body}</p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {p.points.map((pt) => (
+                <li class="rounded-pill border border-hairline px-3.5 py-1.5 text-[14px] font-medium text-ink">{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,60 @@
+---
+/** The front-desk queue. Design width 640px (--cols 40). */
+import Mark from './Mark.astro';
+import { clinic, queue } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `The qFree front-desk screen for ${clinic.doctor}'s ${clinic.session}: now serving serial ${queue.nowServing}, the next patients listed from app, phone and walk-in bookings with their status, and a Call next button.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 40" aria-hidden="true">
+    <div class="mk-bar">
+      <div class="flex min-w-0 items-center gap-[0.6em]">
+        <Mark />
+        <span class="mk-title">Front desk</span>
+        <span class="mk-sub truncate">{clinic.doctor} · {clinic.session}</span>
+      </div>
+      <span class="mk-sub mk-hide-narrow shrink-0">{clinic.date}</span>
+    </div>
+
+    <div class="flex items-end justify-between gap-[1em] px-[1.25em] pt-[1.1em] pb-[1em]">
+      <div>
+        <p class="mk-label">Now serving</p>
+        <p class="mt-[0.3em] flex items-center gap-[0.55em]">
+          <span class="mk-serial">{queue.nowServing}</span>
+          <span class="mk-dot"></span>
+        </p>
+      </div>
+      <div class="mk-hide-narrow flex flex-col items-end gap-[0.45em]">
+        <span class="mk-chip">{queue.room}</span>
+        <span class="mk-sub">{queue.inQueue} in queue</span>
+      </div>
+    </div>
+
+    <ul>
+      {queue.rows.map((r) => (
+        <li class="mk-row">
+          <span class="w-[2em] shrink-0 font-semibold text-muted">{r.serial}</span>
+          <span class="min-w-0 flex-1 truncate font-medium">{r.name}</span>
+          <span class:list={['mk-chip', r.source === 'App' && 'is-app', r.source === 'Walk‑in' && 'is-walkin']}>{r.source}</span>
+          <span class:list={['mk-status w-[5.6em] text-right', r.status === 'Arrived' && 'is-arrived', r.status === 'On the way' && 'is-onway']}>
+            {r.status}
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-[0.6em] border-t border-hairline px-[1.25em] py-[0.9em]">
+      <span class="mk-btn">Call next</span>
+      <span class="mk-btn is-outline">Add walk‑in</span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+---
+/** Clinic analytics. Design width 560px (--cols 35). */
+import Mark from './Mark.astro';
+import { clinic, analytics } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `Clinic analytics for the day: patients, walk-ins and no-shows, patients by hour with the busiest hour marked, and patients per doctor.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 35" aria-hidden="true">
+    <div class="mk-bar">
+      <div class="flex min-w-0 items-center gap-[0.6em]">
+        <Mark />
+        <span class="mk-title">Analytics</span>
+        <span class="mk-sub truncate">Today · {clinic.date}</span>
+      </div>
+      <span class="mk-chip shrink-0">All doctors</span>
+    </div>
+    <div class="grid grid-cols-3 gap-[0.6em] px-[1.25em] pt-[1.1em]">
+      <div class="mk-stat"><span class="mk-label">Patients</span><b>{analytics.today}</b></div>
+      <div class="mk-stat"><span class="mk-label">Walk‑ins</span><b>{analytics.walkIns}</b></div>
+      <div class="mk-stat"><span class="mk-label">No‑shows</span><b>{analytics.noShows}</b></div>
+    </div>
+    <div class="grid grid-cols-[1.25fr_1fr] gap-[1.5em] px-[1.25em] pt-[1.2em] pb-[1.25em]">
+      <div>
+        <p class="mk-label">Patients by hour</p>
+        <div class="mk-bars mt-[0.8em]">
+          {analytics.byHour.map((b) => <i class:list={[b.peak && 'is-peak']} style={`--v:${b.v}`}></i>)}
+        </div>
+        <div class="mt-[0.4em] grid grid-cols-7 gap-[0.5em] text-center text-[0.6875em] text-muted">
+          {analytics.byHour.map((b) => <span>{b.h}</span>)}
+        </div>
+      </div>
+      <div>
+        <p class="mk-label">By doctor</p>
+        <ul class="mt-[0.8em] flex flex-col gap-[0.75em]">
+          {analytics.byDoctor.map((d) => (
+            <li>
+              <div class="flex justify-between gap-[0.5em] text-[0.8125em]">
+                <span class="truncate font-medium">{d.name}</span>
+                <span class="text-muted">{d.count}</span>
+              </div>
+              <div class="mk-meter mt-[0.35em]"><i style={`--v:${d.v}`}></i></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

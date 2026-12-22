@@ -1,36 +1,46 @@
 @import "tailwindcss";
+@import "./mock.css" layer(components);
 
-/* Design tokens lifted from the Figma "Clinic landing · 1440" frame. */
+/*
+ * Design tokens for the v3 "product screens" look: near-black on white,
+ * one grey surface, hairlines, and the qFree violet from the logo as the
+ * only accent (live states inside the mock screens, small marks).
+ * ok / warn tints are used by the mock screens only.
+ */
 @theme {
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0f2133;
-  --color-muted: #4a5764;
-  --color-placeholder: #757575;
-  --color-line: #e3ebf3;
-  --color-line-soft: #dde6ef;
-  --color-surface: #f4f8fc;
-  --color-surface-2: #eef3f8;
-  --color-surface-3: #edf2f7;
-  --color-field: #fafcfe;
-  --color-mint: #ddf1e5;
-  --color-sky: #dcebf8;
-  --color-sand: #fbf0da;
-  --color-lilac: #ece7f7;
-  --color-green: #1b6b43;
-  --color-green-dot: #2f8a55;
-  --color-blue: #1d5a99;
+  --color-ink: #0a0a0a;
+  --color-muted: #6e6e73;
+  --color-placeholder: #86868b;
+  --color-hairline: #e5e5ea;
+  --color-surface: #f5f5f7;
+  --color-surface-2: #ebebf0;
+  --color-dark: #0a0a0a;
+  --color-dark-2: #161618;
+  --color-dark-muted: #a1a1a6;
+  --color-dark-hairline: #2a2a2e;
   --color-brand: #810cf5;
+  --color-brand-deep: #5b0ab0;
+  --color-brand-soft: #f1e8ff;
+  --color-brand-on-dark: #b48bff;
+  --color-ok: #1b6b43;
+  --color-ok-soft: #e3f3ea;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fff3df;
+  --color-error: #b42318;
 
-  --tracking-display: -1.9px;
-  --tracking-h2: -1.6px;
-  --tracking-title: -0.2px;
-  --tracking-brand: -0.4px;
+  --tracking-display: -0.045em;
+  --tracking-h2: -0.04em;
+  --tracking-title: -0.02em;
+  --tracking-brand: -0.02em;
 
   --radius-pill: 9999px;
-  --radius-card: 32px;
-  --radius-card-lg: 36px;
-  --radius-hero: 40px;
+  --radius-card: 24px;
+  --radius-tile: 28px;
+  --radius-hero: 32px;
+
+  --shadow-screen: 0 24px 64px -24px rgb(0 0 0 / 0.28), 0 1px 2px rgb(0 0 0 / 0.05);
 }
 
 @layer base {
@@ -55,15 +65,29 @@
     @apply bg-white font-sans text-ink antialiased;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   /* Anchored sections land below the sticky header. */
   [id] {
     scroll-margin-top: 88px;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-blue);
+    outline: 2px solid var(--color-brand);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
   }
 
   ::placeholder {
@@ -77,10 +101,45 @@
   summary::-webkit-details-marker {
     display: none;
   }
+
+  /*
+   * Scroll reveal. Only applies once the inline script in Base.astro has
+   * added `js` to <html>, so nothing is hidden without JavaScript, and only
+   * for people who have not asked for reduced motion.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    html.js [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+    html.js [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 @utility container-page {
   @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+}
+
+/* Small uppercase label used above headings and in cards. */
+@utility eyebrow {
+  @apply text-[13px] leading-5 font-semibold tracking-[0.08em] uppercase;
+}
+
+/* Section h2. */
+@utility display-2 {
+  @apply text-[36px] leading-[1] font-semibold tracking-[-0.04em] sm:text-[48px] lg:text-[64px];
+}
+
+/* Large statement line (commitments, tile titles). */
+@utility statement {
+  @apply text-[22px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[28px];
 }
 
 @utility sr-only-focusable {

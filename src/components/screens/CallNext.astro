@@ -1,0 +1,50 @@
+---
+/** One tap at the desk and what it triggers. Design width 360px (--cols 22.5). */
+import Check from './Check.astro';
+import { clinic, queue } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const next = queue.rows[0];
+const after = queue.rows[1];
+const {
+  class: className = '',
+  label = `Call next: the desk moves from serial ${queue.nowServing} to ${next.serial}, ${next.name}, and serial ${after.serial} is told to leave now.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 22.5" aria-hidden="true">
+    <div class="mk-bar">
+      <span class="mk-title">Front desk</span>
+      <span class="mk-sub">{clinic.session}</span>
+    </div>
+    <div class="px-[1.25em] pt-[1.1em] pb-[1.2em]">
+      <p class="mk-label">Now serving</p>
+      <div class="mt-[0.35em] flex items-center gap-[0.7em]">
+        <span class="mk-serial text-[#c7c7cc]">{queue.nowServing}</span>
+        <svg viewBox="0 0 24 24" class="size-[1.4em] text-muted" fill="none" aria-hidden="true">
+          <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="mk-serial flex items-center gap-[0.35em]">{next.serial}<span class="mk-dot"></span></span>
+      </div>
+      <div class="mt-[1em] flex items-center justify-between gap-[1em] rounded-[0.9em] bg-surface px-[1em] py-[0.8em]">
+        <div class="min-w-0">
+          <p class="truncate text-[0.9375em] font-semibold">{next.name}</p>
+          <p class="mk-sub">Serial {next.serial} · {next.source}</p>
+        </div>
+        <span class="mk-status is-arrived">{next.status}</span>
+      </div>
+      <div class="mt-[1.1em] flex">
+        <span class="mk-btn is-pressed w-full">Call next</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-[0.7em] border-t border-hairline bg-surface px-[1.25em] py-[0.9em]">
+      <Check />
+      <p class="text-[0.8125em] font-medium">Serial {next.serial} called · {after.serial} told to leave now</p>
+    </div>
+  </div>
+</div>

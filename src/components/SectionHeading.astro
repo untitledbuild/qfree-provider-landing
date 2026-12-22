@@ -1,31 +1,41 @@
 ---
-/** Section h2 (52/55.1, −1.6px) with optional lead paragraph (18/28.8). */
+/** Section h2 with optional eyebrow and lead paragraph. `tone="dark"` for the black band and card. */
 interface Props {
   id: string;
   title: string;
+  eyebrow?: string;
   lead?: string;
+  tone?: 'light' | 'dark';
+  align?: 'left' | 'center';
   titleClass?: string;
   leadClass?: string;
   class?: string;
 }
 
-const { id, title, lead, titleClass = '', leadClass = '', class: className = '' } = Astro.props;
+const {
+  id,
+  title,
+  eyebrow,
+  lead,
+  tone = 'light',
+  align = 'left',
+  titleClass = '',
+  leadClass = '',
+  class: className = '',
+} = Astro.props;
+const dark = tone === 'dark';
+const center = align === 'center';
 const hasSlotLead = Astro.slots.has('lead');
 const hasLead = Boolean(lead) || hasSlotLead;
 ---
 
-<div class:list={['flex flex-col', className]}>
-  <h2
-    id={id}
-    class:list={[
-      'text-[36px] leading-[1.06] font-semibold tracking-[-1.2px] text-ink sm:text-[44px] lg:text-[52px] lg:leading-[55.1px] lg:tracking-h2',
-      titleClass,
-    ]}
-  >
+<div class:list={['flex flex-col', center && 'items-center text-center', className]}>
+  {eyebrow && <p class:list={['eyebrow mb-5', dark ? 'text-dark-muted' : 'text-muted']}>{eyebrow}</p>}
+  <h2 id={id} class:list={['display-2', dark ? 'text-white' : 'text-ink', titleClass]}>
     {title}
   </h2>
   {hasLead && (
-    <p class:list={['mt-[22px] text-[17px] leading-[1.6] text-muted lg:text-[18px] lg:leading-[28.8px]', leadClass]}>
+    <p class:list={['mt-6 text-[18px] leading-[1.5] lg:text-[21px]', dark ? 'text-dark-muted' : 'text-muted', leadClass]}>
       {hasSlotLead ? <slot name="lead" /> : lead}
     </p>
   )}

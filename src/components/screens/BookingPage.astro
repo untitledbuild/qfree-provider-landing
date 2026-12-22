@@ -1,0 +1,45 @@
+---
+/** The clinic's public booking page in a browser. Design width 420px (--cols 26.25). */
+import Mark from './Mark.astro';
+import { clinic, bookingPage } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `The clinic's booking page at ${clinic.bookingUrl}: ${clinic.doctor}, ${clinic.speciality}, ${clinic.session} ${clinic.hours}, next serial ${bookingPage.nextSerial}, and a Book a serial button.`,
+} = Astro.props;
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk" style="--cols: 26.25" aria-hidden="true">
+    <div class="mk-browser">
+      <i></i><i></i><i></i>
+      <span class="mk-url">{clinic.bookingUrl}</span>
+    </div>
+    <div class="px-[1.25em] pt-[1.2em] pb-[1.25em]">
+      <div class="flex items-center gap-[0.6em]">
+        <Mark />
+        <span class="mk-sub">qFree</span>
+      </div>
+      <p class="mt-[0.8em] text-[1.5em] leading-[1.1] font-semibold tracking-[-0.03em]">{clinic.doctor}</p>
+      <p class="mk-sub mt-[0.3em]">{clinic.speciality} · {clinic.town}</p>
+      <div class="mt-[1.1em] flex items-center justify-between gap-[1em] rounded-[0.9em] border border-hairline px-[1em] py-[0.8em]">
+        <div>
+          <p class="text-[0.875em] font-semibold">{clinic.session}</p>
+          <p class="mk-sub">{clinic.hours} · {clinic.date}</p>
+        </div>
+        <div class="text-right">
+          <p class="mk-label">Next serial</p>
+          <p class="text-[1.25em] leading-none font-semibold">{bookingPage.nextSerial}</p>
+        </div>
+      </div>
+      <div class="mt-[0.9em] flex">
+        <span class="mk-btn w-full">Book a serial</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+---
+/** The patient's phone. Design width 300px (--cols 18.75). */
+import Mark from './Mark.astro';
+import { clinic, patient } from '../../data/screens';
+
+interface Props {
+  class?: string;
+  label?: string;
+}
+const {
+  class: className = '',
+  label = `The patient's phone: serial ${patient.serial} at ${clinic.doctor}'s ${clinic.session}, now serving ${patient.nowServing}, ${patient.ahead} patients ahead, leave home by ${patient.leaveBy}.`,
+} = Astro.props;
+const progress = Math.round(((patient.serial - patient.ahead - 1) / (patient.serial - 1)) * 100);
+---
+
+<div class:list={['screen', className]}>
+  <p class="sr-only">{label}</p>
+  <div class="mk-phone" style="--cols: 18.75" aria-hidden="true">
+    <div class="mk-phone-screen">
+      <div class="mk-phone-status">
+        <span>{patient.time}</span>
+        <span class="mk-phone-notch"></span>
+        <svg viewBox="0 0 20 10" class="h-[0.8em] w-[1.6em]" aria-hidden="true">
+          <rect x="0" y="6" width="3" height="4" rx="0.8" fill="currentColor"></rect>
+          <rect x="4.5" y="4" width="3" height="6" rx="0.8" fill="currentColor"></rect>
+          <rect x="9" y="2" width="3" height="8" rx="0.8" fill="currentColor"></rect>
+          <rect x="13.5" y="0" width="3" height="10" rx="0.8" fill="currentColor"></rect>
+        </svg>
+      </div>
+      <div class="px-[1.3em] pt-[1.2em] pb-[1.3em]">
+        <div class="flex items-center gap-[0.5em]">
+          <Mark />
+          <span class="mk-sub truncate">{clinic.doctor} · {clinic.town}</span>
+        </div>
+        <p class="mk-title mt-[0.9em]">{clinic.session}</p>
+
+        <p class="mk-label mt-[1.4em]">Your serial</p>
+        <p class="mk-serial mt-[0.15em] text-[3.6em]">{patient.serial}</p>
+
+        <div class="mt-[1.2em] flex items-center justify-between text-[0.8125em]">
+          <span class="text-muted">Now serving</span>
+          <span class="flex items-center gap-[0.5em] font-semibold">{patient.nowServing}<span class="mk-dot"></span></span>
+        </div>
+        <div class="mk-meter mt-[0.6em]"><i class="is-brand" style={`--v:${progress}`}></i></div>
+        <p class="mk-sub mt-[0.5em]">{patient.ahead} patients ahead of you</p>
+
+        <div class="mt-[1.2em] rounded-[1em] bg-surface px-[1em] py-[0.9em]">
+          <p class="mk-label">Leave by</p>
+          <p class="mt-[0.1em] text-[1.6em] leading-none font-semibold tracking-[-0.03em]">{patient.leaveBy}</p>
+          <p class="mk-sub mt-[0.5em]">We’ll message you when it’s close.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

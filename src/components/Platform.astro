@@ -1,0 +1,74 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import Analytics from './screens/Analytics.astro';
+import Reminders from './screens/Reminders.astro';
+import ScheduleChange from './screens/ScheduleChange.astro';
+import BookingPage from './screens/BookingPage.astro';
+import DeskQueue from './screens/DeskQueue.astro';
+import { features } from '../data/features';
+
+const f = Object.fromEntries(features.map((x) => [x.screen, x])) as Record<(typeof features)[number]['screen'], (typeof features)[number]>;
+const tile = 'flex flex-col overflow-hidden rounded-tile bg-dark-2 p-4 sm:p-7';
+const title = 'px-1 text-[20px] leading-[1.25] font-semibold tracking-[-0.01em] text-white sm:px-0';
+const body = 'mt-1 px-1 text-[15px] leading-[1.5] text-dark-muted sm:px-0';
+---
+
+<section id="platform" aria-labelledby="platform-title" class="on-dark bg-dark py-24 text-white lg:py-40">
+  <div class="container-page">
+    <div data-reveal>
+      <SectionHeading id="platform-title" tone="dark" title="Everything your clinic runs on." titleClass="max-w-[820px]" />
+    </div>
+
+    <ul class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5">
+      <li class:list={[tile, 'md:col-span-2']} data-reveal>
+        <h3 class={title}>{f.analytics.title}</h3>
+        <p class={body}>{f.analytics.body}</p>
+        <div class="mt-7 flex flex-1 items-end justify-center sm:px-4">
+          <Analytics class="w-full max-w-[600px]" />
+        </div>
+      </li>
+
+      <li class={tile} data-reveal style="--reveal-delay:120ms">
+        <h3 class={title}>{f.reminders.title}</h3>
+        <p class={body}>{f.reminders.body}</p>
+        <div class="mt-7 flex flex-1 items-end justify-center">
+          <Reminders class="w-full max-w-[360px]" />
+        </div>
+      </li>
+
+      <li class={tile} data-reveal>
+        <h3 class={title}>{f.schedule.title}</h3>
+        <p class={body}>{f.schedule.body}</p>
+        <div class="mt-7 flex flex-1 items-end justify-center">
+          <ScheduleChange class="w-full max-w-[360px]" />
+        </div>
+      </li>
+
+      <li class={tile} data-reveal style="--reveal-delay:120ms">
+        <h3 class={title}>{f.bookingPage.title}</h3>
+        <p class={body}>{f.bookingPage.body}</p>
+        <div class="mt-7 flex flex-1 items-end justify-center">
+          <BookingPage class="w-full max-w-[400px]" />
+        </div>
+      </li>
+
+      <li class={tile} data-reveal style="--reveal-delay:240ms">
+        <h3 class={title}>{f.deskQueue.title}</h3>
+        <p class={body}>{f.deskQueue.body}</p>
+        <div class="relative mt-7 h-[300px] flex-1 overflow-hidden">
+          <DeskQueue class="w-[150%] sm:w-[125%]" />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-dark-2 to-transparent" aria-hidden="true"></div>
+        </div>
+      </li>
+
+      <li class:list={[tile, 'md:col-span-2 lg:col-span-3 sm:flex-row sm:items-center sm:justify-between sm:gap-8']} data-reveal>
+        <div>
+          <h3 class={title}>{f.local.title}</h3>
+          <p class={body}>{f.local.body}</p>
+        </div>
+        <Button href="#contact" variant="light" class="mt-6 self-start sm:mt-0 sm:shrink-0">Talk to our team</Button>
+      </li>
+    </ul>
+  </div>
+</section>
