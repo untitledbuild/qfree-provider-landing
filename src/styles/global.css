@@ -9,6 +9,7 @@
  * ok / warn tints are used by the mock screens only.
  */
 @theme {
+  --section-y: 5rem;
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
 
   --color-ink: #0a0a0a;
@@ -143,13 +144,22 @@
   @apply text-[22px] leading-[1.15] font-medium tracking-[-0.02em] sm:text-[28px];
 }
 
-/* Hero board tile: keeps the board's shape from sm up; on phones a fixed height crops to the top-left (morning columns, front desk). */
+/* Vertical rhythm: one gap size per breakpoint. `section-y` pads both sides;
+   `section-b` pads only the bottom, for a section that follows one with the
+   same background (the previous bottom padding is the whole gap). */
+@utility section-y { padding-block: var(--section-y); }
+@utility section-b { padding-bottom: var(--section-y); }
+
+/* Hero board tile: the svg sets its own height from its viewBox, so the
+   compact phone board and the wide board both show in full. */
 @utility hero-illo {
-  aspect-ratio: 680 / 600;
-  & > svg { width: 100%; height: 100%; }
-  @media (width < 40rem) { aspect-ratio: auto; height: 440px; }
+  & > svg { width: 100%; height: auto; vertical-align: top; }
 }
 
 @utility sr-only-focusable {
   @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white;
+}
+
+@media (width >= 64rem) {
+  :root { --section-y: 8rem; }
 }

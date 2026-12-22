@@ -4,7 +4,7 @@ import ClinicBoard from './illustrations/ClinicBoard.astro';
 import { whatsappGeneral } from '../lib/whatsapp';
 ---
 
-<section aria-labelledby="hero-title" class="container-page pt-12 pb-20 sm:pt-16 lg:pt-20 lg:pb-28">
+<section aria-labelledby="hero-title" class="container-page section-b pt-10 sm:pt-14 lg:pt-20">
   <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
     <div>
       <h1
@@ -23,7 +23,8 @@ import { whatsappGeneral } from '../lib/whatsapp';
       </div>
     </div>
     <div class="hero-illo overflow-hidden rounded-hero bg-surface p-5 sm:p-7" data-reveal style="--reveal-delay:120ms">
-      <ClinicBoard />
+      <ClinicBoard class="hidden sm:block" />
+      <ClinicBoard variant="compact" class="sm:hidden" />
     </div>
   </div>
 </section>

@@ -8,7 +8,7 @@ import { problems } from '../data/problems';
 const illos = { operations: Operations, service: Service, decisions: Decisions };
 ---
 
-<section id="why" aria-labelledby="why-title" class="container-page py-24 lg:py-40">
+<section id="why" aria-labelledby="why-title" class="container-page section-b">
   <div data-reveal>
     <SectionHeading
       id="why-title"
@@ -18,7 +18,7 @@ const illos = { operations: Operations, service: Service, decisions: Decisions }
       leadClass="max-w-[620px]"
     />
   </div>
-  <ol class="mt-14 flex flex-col gap-14 lg:mt-24 lg:gap-24">
+  <ol class="mt-12 flex flex-col gap-16 lg:mt-20 lg:gap-20">
     {problems.map((p, i) => {
       const Illo = illos[p.illo];
       return (
