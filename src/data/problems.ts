@@ -19,7 +19,7 @@ export const problems: Problem[] = [
     eyebrow: 'Patient service',
     title: 'Patients get their morning back.',
     body: 'They book a serial for a session, pay online if they like, and are told when to leave. A short consultation stops costing a whole morning.',
-    points: ['Book and pay ahead', 'Told when to leave', 'Seen near their time'],
+    points: ['Book and can pay ahead', 'Told when to leave', 'Seen near their time'],
     illo: 'service',
   },
   {

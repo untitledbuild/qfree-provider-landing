@@ -6,7 +6,7 @@ export interface Step {
 /** The three "How it works" steps; each is paired with a spot illustration in HowItWorks.astro. */
 export const howItWorks: Step[] = [
   { title: 'Set your sessions', body: 'Morning, afternoon, evening. Serials per session, and buffers for walk‑ins.' },
-  { title: 'Patients book and pay ahead', body: 'App, website or WhatsApp. A serial, a time, a receipt.' },
+  { title: 'Patients book and can pay ahead', body: 'App, website or WhatsApp. A serial, a time, a receipt.' },
   { title: 'Your desk calls the next', body: 'One tap. Everyone behind is told to leave now.' },
 ];
 

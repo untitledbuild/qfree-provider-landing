@@ -8,7 +8,7 @@ export const site = {
   url: 'https://join.qfree.health',
   title: 'qFree for clinics · Quick for your patients, chaos‑free for your clinic',
   description:
-    'qFree runs every doctor’s sessions, morning to evening, with buffers for walk‑ins and no‑shows. Patients book and pay ahead; one desk runs all the rooms from one list. Set up at your clinic by our team in Nagaon and Hojai.',
+    'qFree runs every doctor’s sessions, morning to evening, with buffers for walk‑ins and no‑shows. Patients book and can pay ahead; one desk runs all the rooms from one list. Set up at your clinic by our team in Nagaon and Hojai.',
   company: 'QFree LLP',
   location: 'Nagaon, Assam',
   email: 'business@qfree.health',
